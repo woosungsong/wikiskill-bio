@@ -1,0 +1,6 @@
+{"id": "test_00", "input": "What is 18 × 28?\n(A) 504\n(B) 502\n(C) 522\n(D) 505", "answer": "A"}
+{"id": "test_01", "input": "What is 20 × 30?\n(A) 600\n(B) 601\n(C) 598\n(D) 620", "answer": "A"}
+{"id": "test_02", "input": "What is 20 × 29?\n(A) 578\n(B) 600\n(C) 581\n(D) 580", "answer": "D"}
+{"id": "test_03", "input": "What is 25 × 27?\n(A) 673\n(B) 675\n(C) 676\n(D) 700", "answer": "B"}
+{"id": "test_04", "input": "What is 13 × 19?\n(A) 260\n(B) 248\n(C) 247\n(D) 245", "answer": "C"}
+{"id": "test_05", "input": "What is 23 × 18?\n(A) 412\n(B) 415\n(C) 437\n(D) 414", "answer": "D"}

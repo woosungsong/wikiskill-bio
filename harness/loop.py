@@ -1,0 +1,110 @@
+"""WikiSkill 진화 루프 (논문 Algorithm 1): 풀기 → 위키 정리 → 스킬 제안 → val gating → 기록."""
+import difflib
+import json
+import random
+import shutil
+import time
+from pathlib import Path
+
+import config
+import llm
+from engine.maintainer import init_wiki, maintain_wiki
+from engine.proposer import apply_proposal, propose_skill
+from harness.evaluate import evaluate, load_split
+
+TASK_DESC = "multiple-choice mathematical reasoning questions (LiveMathematicianBench)"
+
+
+def skills_diff(old: Path, new: Path) -> str:
+    def dump(d):
+        lines = []
+        for f in sorted(d.glob("*/SKILL.md")):
+            lines += [f"### {f.parent.name}/SKILL.md\n"] + f.read_text(encoding="utf-8").splitlines(True)
+        return lines
+    return "".join(difflib.unified_diff(dump(old), dump(new), "before", "after"))
+
+
+def log_impact(wiki: Path, k: int, proposal: dict, diff: str, val: float | None, decision: str):
+    with open(wiki / "skill-impact.md", "a", encoding="utf-8") as f:
+        f.write(f"\n## Iteration {k}\n- action: {proposal.get('action')} "
+                f"'{proposal.get('name', '')}'\n- val score: "
+                f"{'n/a' if val is None else f'{val:.3f}'}\n- decision: **{decision}**\n"
+                f"- diff:\n```diff\n{diff[:6000]}\n```\n")
+
+
+async def run_wikiskill(data_dir: str, run_dir: Path, seed: int, iterations: int) -> dict:
+    rng = random.Random(seed)
+    train, val, test = (load_split(data_dir, s) for s in ("train", "val", "test"))
+    run_dir.mkdir(parents=True, exist_ok=True)
+    ws = run_dir                      # workspace = raw/ + wiki/ + skills/
+    wiki, skills = ws / "wiki", ws / "skills"
+    skills.mkdir(exist_ok=True)
+    init_wiki(wiki)
+    history = []
+    t0 = time.time()
+
+    # 기준 점수: 스킬 없이 val
+    best, _ = await evaluate(val, skills, ws / "raw/baseline/val")
+    print(f"[baseline] val = {best:.3f}")
+    history.append({"iter": "baseline", "val": best, "decision": "init"})
+
+    for k in range(iterations):
+        if best >= 1.0:
+            print("val 만점 → 조기 종료")
+            break
+        print(f"\n=== Iteration {k} (best val {best:.3f}) ===")
+
+        # ① 풀기 (Inference Agent, 위키 접근 없음)
+        trace_dir = ws / f"raw/iter_{k}/train"
+        train_acc, traces = await evaluate(train, skills, trace_dir)
+        print(f"  [train] acc = {train_acc:.3f}")
+
+        # ② 위키 정리 (Wiki Maintainer)
+        await maintain_wiki(wiki, traces, k, rng)
+
+        # ③ 스킬 제안 (Skill Proposer, ReAct)
+        proposal = await propose_skill(ws, trace_dir, traces, TASK_DESC)
+        cand = ws / f"candidates/iter_{k}"
+        changed = apply_proposal(skills, proposal, cand)
+        diff = skills_diff(skills, cand) if changed else ""
+
+        # ④ Gating & Rollback
+        if not changed:
+            v, decision = None, "no_change"
+        else:
+            v, _ = await evaluate(val, cand, ws / f"raw/iter_{k}/val")
+            if v > best:
+                decision, best = "ACCEPTED", v
+                shutil.rmtree(skills)
+                shutil.copytree(cand, skills)
+            else:
+                decision = "REJECTED"          # 스킬은 그대로 = 롤백. 위키는 유지.
+        print(f"  [gate] val = {v if v is None else round(v, 3)} → {decision}")
+
+        # ⑤ 기록 (위키는 절대 되돌리지 않음)
+        log_impact(wiki, k, proposal, diff, v, decision)
+        history.append({"iter": k, "train": train_acc, "val": v, "decision": decision,
+                        "proposal": {kk: proposal.get(kk) for kk in ("action", "name")}})
+
+    # 최종 test
+    test_acc, test_traces = await evaluate(test, skills, ws / "raw/test")
+    print(f"\n[final] test = {test_acc:.3f}  (LLM calls {llm.USAGE['calls']}, "
+          f"{time.time() - t0:.0f}s)")
+    result = {"method": "wikiskill", "seed": seed, "best_val": best, "test": test_acc,
+              "test_scores": {t["task_id"]: t["score"] for t in test_traces},
+              "history": history, "usage": dict(llm.USAGE),
+              "final_skills": [p.parent.name for p in skills.glob("*/SKILL.md")]}
+    (ws / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    return result
+
+
+async def run_noskill(data_dir: str, run_dir: Path, seed: int) -> dict:
+    test = load_split(data_dir, "test")
+    empty = run_dir / "skills"
+    empty.mkdir(parents=True, exist_ok=True)
+    acc, traces = await evaluate(test, empty, run_dir / "raw/test")
+    print(f"[no-skill] test = {acc:.3f}")
+    result = {"method": "noskill", "seed": seed, "test": acc,
+              "test_scores": {t["task_id"]: t["score"] for t in traces}, "usage": dict(llm.USAGE)}
+    (run_dir / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    return result

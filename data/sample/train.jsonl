@@ -1,0 +1,8 @@
+{"id": "train_00", "input": "What is 6 × 20?\n(A) 118\n(B) 126\n(C) 121\n(D) 120", "answer": "D"}
+{"id": "train_01", "input": "What is 17 × 26?\n(A) 442\n(B) 440\n(C) 443\n(D) 459", "answer": "A"}
+{"id": "train_02", "input": "What is 27 × 8?\n(A) 214\n(B) 243\n(C) 217\n(D) 216", "answer": "D"}
+{"id": "train_03", "input": "What is 30 × 28?\n(A) 838\n(B) 840\n(C) 841\n(D) 870", "answer": "B"}
+{"id": "train_04", "input": "What is 24 × 16?\n(A) 385\n(B) 384\n(C) 408\n(D) 382", "answer": "B"}
+{"id": "train_05", "input": "What is 20 × 5?\n(A) 101\n(B) 120\n(C) 100\n(D) 98", "answer": "C"}
+{"id": "train_06", "input": "What is 2 × 22?\n(A) 42\n(B) 46\n(C) 45\n(D) 44", "answer": "D"}
+{"id": "train_07", "input": "What is 15 × 25?\n(A) 376\n(B) 390\n(C) 373\n(D) 375", "answer": "D"}

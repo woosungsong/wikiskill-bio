@@ -1,0 +1,22 @@
+# 가상환경 / 캐시
+.venv/
+__pycache__/
+*.pyc
+
+# 비밀 정보 (API 키)
+.env
+*.key
+
+# 실험 결과 중 용량이 크고 다시 만들 수 있는 것
+runs/*/cache/
+runs/sample_*/
+maintainer_errors.log
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+.vscode/
+
+# 실패/중단된 모델 시도 (무료 티어 한도, 모델 종료)
+runs/*gemini-2.5-flash*/
+runs/*gemini-3.8-flash*/
