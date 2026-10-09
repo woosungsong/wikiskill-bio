@@ -1,0 +1,19 @@
+---
+name: advanced_math_distractor_skepticism
+description: Heightened skepticism toward sweeping equivalence claims, explicit extremal formulas, or universal claims in advanced graduate-level math, and careful consideration of option E ('a stronger result can be proven') or technical hypotheses.
+---
+
+## When to Apply
+- When answering advanced graduate-level or research-level mathematics questions (topology, geometry, PDE, model theory, ergodic theory) featuring multiple technical options.
+- When options claim sweeping equivalence of all conditions, universal convergence for *every* parameter/irrational, or give explicit formulas.
+- When option (E) is present as "One of the remaining options is correct, but a stronger result can be proven" or similar.
+
+## When NOT to Apply
+- Routine computational problems with straightforward algebraic or numerical derivations.
+- Problems where standard existence/uniqueness theorems directly match an explicit option without caveat.
+
+## Instructions
+1. Check whether technical hypotheses (such as boundary flatness, non-degeneracy, specific parameter ranges) are omitted or strictly required in the question statement.
+2. Do not automatically select sweeping equivalence claims (e.g., all conditions equivalent) or universal claims across all irrational numbers/parameters unless rigorously justified.
+3. Exercise extreme caution when option E ("a stronger result can be proven") is available; verify whether missing regularity conditions or subtle counterexamples make option E or a nuanced conditional statement correct.
+4. Ensure that any boundary or compatibility corrections in differential equations and variational problems are properly accounted for in the chosen inequality or formula.

@@ -37,6 +37,14 @@ async def run_wikiskill(data_dir: str, run_dir: Path, seed: int, iterations: int
     train, val, test = (load_split(data_dir, s) for s in ("train", "val", "test"))
     run_dir.mkdir(parents=True, exist_ok=True)
     ws = run_dir                      # workspace = raw/ + wiki/ + skills/
+    # 재실행(이어하기) 시: cache/만 남기고 이전 상태를 지운 뒤 처음부터 다시 진행.
+    # 받아 둔 응답은 캐시에서 그대로 재생되므로 처음 실행과 똑같은 경로를 따라감.
+    for d in ("raw", "wiki", "skills", "candidates"):
+        if (ws / d).exists():
+            shutil.rmtree(ws / d)
+    for f in ("results.json", "maintainer_errors.log"):
+        if (ws / f).exists():
+            (ws / f).unlink()
     wiki, skills = ws / "wiki", ws / "skills"
     skills.mkdir(exist_ok=True)
     init_wiki(wiki)
