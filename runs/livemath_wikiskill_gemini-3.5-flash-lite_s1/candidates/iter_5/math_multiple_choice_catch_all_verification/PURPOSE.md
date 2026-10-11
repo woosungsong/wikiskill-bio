@@ -1,0 +1,3 @@
+origin: Created following rigorous analysis of failure patterns in LiveMathematicianBench where the agent repeatedly fell for option bias and prematurely selected explicit formula options (A-D) instead of recognizing catch-all statements or stronger general results (option E).
+patterns_addressed: math-multiple-choice-strongest-statement, math-multiple-choice-option-bias
+evolution_history: Initial creation.

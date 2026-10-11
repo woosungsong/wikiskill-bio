@@ -1,0 +1,6 @@
+# Math PDE Regularity Thresholds
+
+- **Problem:** In advanced nonlinear PDE and fluid/kinetic systems (e.g., relativistic Vlasov-Poisson, chemotaxis systems with nonlinear diffusion), the agent misidentifies whether initial flatness or mass threshold conditions yield sharp maximal regularity (e.g., $\lambda = \mu$) or general existence bounds.
+- **Root Cause:** The agent relies on qualitative associations with blow-up or global existence rather than verifying the exact interplay between initial boundary compatibility, Hölder exponent propagation, and mass thresholds.
+- **Evidence & New Findings (Iteration 3):** In tasks train_002 and train_022, the agent failed to correctly distinguish between optimal Hölder exponent preservation ($\lambda = \mu$ due to boundary flatness) and general existential bounds or incorrect blow-up temporal estimates.
+- **Fix:** Carefully verify the exact role of compatibility conditions and boundary flatness in parabolic/hyperbolic systems to determine whether sharp regularity parameters ($\lambda = \mu$) or local/global threshold criteria hold.
