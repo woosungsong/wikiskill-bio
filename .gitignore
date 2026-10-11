@@ -8,7 +8,7 @@ __pycache__/
 *.key
 
 # 실험 결과 중 용량이 크고 다시 만들 수 있는 것
-runs/*/cache/
+runs/**/cache/
 runs/sample_*/
 maintainer_errors.log
 
