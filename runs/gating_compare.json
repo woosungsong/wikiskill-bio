@@ -1,0 +1,58 @@
+{
+  "per_seed": {
+    "orig": {
+      "0": {
+        "test": 0.43548387096774194,
+        "catch": 0.3333333333333333,
+        "ctrl": 0.43103448275862066,
+        "fake": 14,
+        "fair_acc": 0.3790322580645161,
+        "accepted": 1,
+        "disagree": 0,
+        "skills": [
+          "extremal_option_skepticism"
+        ]
+      },
+      "1": {
+        "test": 0.43548387096774194,
+        "catch": 0.2727272727272727,
+        "ctrl": 0.5689655172413793,
+        "fake": 9,
+        "fair_acc": 0.4112903225806452,
+        "accepted": 1,
+        "disagree": 0,
+        "skills": [
+          "math_multiple_choice_catch_all_verification"
+        ]
+      },
+      "2": {
+        "test": 0.3790322580645161,
+        "catch": 0.19696969696969696,
+        "ctrl": 0.6206896551724138,
+        "fake": 2,
+        "fair_acc": 0.3951612903225806,
+        "accepted": 2,
+        "disagree": 0,
+        "skills": [
+          "advanced_math_asymptotics_and_bounds"
+        ]
+      }
+    },
+    "cf": {
+      "0": null,
+      "1": null,
+      "2": null
+    }
+  },
+  "summary": {
+    "orig": {
+      "test": 0.4166666666666667,
+      "catch": 0.2676767676767677,
+      "ctrl": 0.5402298850574713,
+      "fake": 8.333333333333334,
+      "fair_acc": 0.3951612903225807,
+      "accepted": 1.3333333333333333,
+      "n_seeds": 3
+    }
+  }
+}

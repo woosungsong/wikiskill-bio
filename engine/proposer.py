@@ -63,6 +63,15 @@ async def propose_skill(ws: Path, trace_dir: Path, traces: list[dict], task_desc
                     f"{config.PROPOSER_MIN_TRACES} before finishing."})
                 continue
             proposal = args.get("proposal", {}) or {}
+            pname = re.sub(r"[^a-zA-Z0-9_\-]", "_", str(proposal.get("name", "")))
+            if proposal.get("action") == "patch" and pname not in skills:
+                # 거절된 후보는 skills/에 없으므로 patch할 수 없음 → 다시 요청 (기존 실행에서는 발생하지 않은 경우)
+                print(f"  [proposer] 활성 스킬이 아닌 '{pname}' patch 시도 → 다시 요청")
+                messages.append({"role": "user", "text":
+                    f"ERROR: skill '{pname}' is not active (it was rejected at gating or never created). "
+                    f"Active skills: {skills or 'none'}. Only active skills can be patched. "
+                    f"Use action 'create' with a complete skill_md, or 'no_action'."})
+                continue
             print(f"  [proposer] {turn + 1}턴, trace {len(read_traces)}개 읽음 → "
                   f"{proposal.get('action')} {proposal.get('name', '')}")
             return proposal

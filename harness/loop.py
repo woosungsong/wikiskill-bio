@@ -32,9 +32,27 @@ def log_impact(wiki: Path, k: int, proposal: dict, diff: str, val: float | None,
                 f"- diff:\n```diff\n{diff[:6000]}\n```\n")
 
 
-async def run_wikiskill(data_dir: str, run_dir: Path, seed: int, iterations: int) -> dict:
+async def gate_eval(val: list[dict], val_cf: list[dict], skills_dir: Path, out: Path) -> tuple[float, dict]:
+    """gating 점수 계산.
+    원래 gating: val 정확도.
+    반례 gating: val + 반례 val(catch-all이 오답) 전체 정확도. 두 부분 점수와 가짜 catch-all 선택 수도 기록."""
+    if not val_cf:
+        acc, _ = await evaluate(val, skills_dir, out)
+        return acc, {"val_orig": acc}
+    acc, traces = await evaluate(val + val_cf, skills_dir, out)
+    to, tc = traces[:len(val)], traces[len(val):]
+    info = {"val_orig": sum(t["score"] for t in to) / len(to),
+            "val_cf": sum(t["score"] for t in tc) / len(tc),
+            "fake_picks": sum(tr["prediction"] == t["catch_label"] for tr, t in zip(tc, val_cf)),
+            "n_cf": len(val_cf)}
+    return acc, info
+
+
+async def run_wikiskill(data_dir: str, run_dir: Path, seed: int, iterations: int,
+                        gating: str = "orig") -> dict:
     rng = random.Random(seed)
     train, val, test = (load_split(data_dir, s) for s in ("train", "val", "test"))
+    val_cf = load_split(data_dir, "val_cf") if gating == "cf" else []
     run_dir.mkdir(parents=True, exist_ok=True)
     ws = run_dir                      # workspace = raw/ + wiki/ + skills/
     # 재실행(이어하기) 시: cache/만 남기고 이전 상태를 지운 뒤 처음부터 다시 진행.
@@ -51,10 +69,11 @@ async def run_wikiskill(data_dir: str, run_dir: Path, seed: int, iterations: int
     history = []
     t0 = time.time()
 
-    # 기준 점수: 스킬 없이 val
-    best, _ = await evaluate(val, skills, ws / "raw/baseline/val")
-    print(f"[baseline] val = {best:.3f}")
-    history.append({"iter": "baseline", "val": best, "decision": "init"})
+    # 기준 점수: 스킬 없이 val (반례 gating이면 val + 반례 val)
+    best, info = await gate_eval(val, val_cf, skills, ws / "raw/baseline/val")
+    cur_orig = info["val_orig"]   # 현재 채택된 스킬의 원래 val 점수 (원래 규칙이라면 어떻게 판단했을지 기록용)
+    print(f"[baseline] gate = {best:.3f}  {info}")
+    history.append({"iter": "baseline", "val": best, "decision": "init", **info})
 
     for k in range(iterations):
         if best >= 1.0:
@@ -77,28 +96,33 @@ async def run_wikiskill(data_dir: str, run_dir: Path, seed: int, iterations: int
         diff = skills_diff(skills, cand) if changed else ""
 
         # ④ Gating & Rollback
+        info = {}
         if not changed:
             v, decision = None, "no_change"
         else:
-            v, _ = await evaluate(val, cand, ws / f"raw/iter_{k}/val")
+            v, info = await gate_eval(val, val_cf, cand, ws / f"raw/iter_{k}/val")
+            if val_cf:   # 같은 후보를 원래 규칙(val만)으로 판단했다면?
+                info["orig_rule"] = "ACCEPTED" if info["val_orig"] > cur_orig else "REJECTED"
             if v > best:
                 decision, best = "ACCEPTED", v
+                cur_orig = info["val_orig"]
                 shutil.rmtree(skills)
                 shutil.copytree(cand, skills)
             else:
                 decision = "REJECTED"          # 스킬은 그대로 = 롤백. 위키는 유지.
-        print(f"  [gate] val = {v if v is None else round(v, 3)} → {decision}")
+        print(f"  [gate] score = {v if v is None else round(v, 3)} → {decision}  {info}")
 
         # ⑤ 기록 (위키는 절대 되돌리지 않음)
         log_impact(wiki, k, proposal, diff, v, decision)
-        history.append({"iter": k, "train": train_acc, "val": v, "decision": decision,
+        history.append({"iter": k, "train": train_acc, "val": v, "decision": decision, **info,
                         "proposal": {kk: proposal.get(kk) for kk in ("action", "name")}})
 
     # 최종 test
     test_acc, test_traces = await evaluate(test, skills, ws / "raw/test")
     print(f"\n[final] test = {test_acc:.3f}  (LLM calls {llm.USAGE['calls']}, "
           f"{time.time() - t0:.0f}s)")
-    result = {"method": "wikiskill", "seed": seed, "best_val": best, "test": test_acc,
+    result = {"method": "wikiskill" if gating == "orig" else "wikiskill_cfgate", "gating": gating,
+              "seed": seed, "best_val": best, "test": test_acc,
               "test_scores": {t["task_id"]: t["score"] for t in test_traces},
               "history": history, "usage": dict(llm.USAGE),
               "final_skills": [p.parent.name for p in skills.glob("*/SKILL.md")]}

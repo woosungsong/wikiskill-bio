@@ -3,6 +3,7 @@
 예)
   python run.py --method noskill   --seed 0
   python run.py --method wikiskill --seed 0 --iters 8
+  python run.py --method wikiskill --gating cf --seed 0     (반례 gating, 먼저 python make_cf_val.py)
 """
 import argparse
 import asyncio
@@ -19,10 +20,15 @@ if __name__ == "__main__":
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--iters", type=int, default=config.ITERATIONS)
     ap.add_argument("--out", default="runs")
+    ap.add_argument("--gating", choices=["orig", "cf"], default="orig",
+                    help="orig: val로만 채택 판단 / cf: val + 반례 val(catch-all이 오답)로 판단")
     a = ap.parse_args()
 
     tag = "mock" if config.MOCK else config.MODEL
-    run_dir = Path(a.out) / f"{Path(a.data).name}_{a.method}_{tag}_s{a.seed}"
+    suffix = "_cfgate" if a.gating == "cf" else ""
+    run_dir = Path(a.out) / f"{Path(a.data).name}_{a.method}{suffix}_{tag}_s{a.seed}"
+    if a.gating == "cf" and not (Path(a.data) / "val_cf.jsonl").exists():
+        raise SystemExit("반례 val이 없습니다. 먼저 python make_cf_val.py 를 실행하세요.")
     if (run_dir / "results.json").exists():
         raise SystemExit(f"{run_dir} 에 이미 결과가 있습니다. 다른 seed를 쓰거나 폴더를 옮기세요.")
     llm.CACHE_DIR = run_dir / "cache"
@@ -34,7 +40,7 @@ if __name__ == "__main__":
         if a.method == "noskill":
             asyncio.run(run_noskill(a.data, run_dir, a.seed))
         else:
-            asyncio.run(run_wikiskill(a.data, run_dir, a.seed, a.iters))
+            asyncio.run(run_wikiskill(a.data, run_dir, a.seed, a.iters, a.gating))
     except Exception as e:
         print(f"\n중단됨: {type(e).__name__}: {str(e)[:300]}")
         print(f"(API 호출 {llm.USAGE['calls']}회, 캐시 재사용 {llm.USAGE['cache_hits']}회)")

@@ -31,6 +31,9 @@ RUNS = {
     "wikiskill_s0": f"runs/livemath_wikiskill_{MODEL_TAG}_s0",
     "wikiskill_s1": f"runs/livemath_wikiskill_{MODEL_TAG}_s1",
     "wikiskill_s2": f"runs/livemath_wikiskill_{MODEL_TAG}_s2",
+    "wikiskill_cfgate_s0": f"runs/livemath_wikiskill_cfgate_{MODEL_TAG}_s0",
+    "wikiskill_cfgate_s1": f"runs/livemath_wikiskill_cfgate_{MODEL_TAG}_s1",
+    "wikiskill_cfgate_s2": f"runs/livemath_wikiskill_cfgate_{MODEL_TAG}_s2",
 }
 ORIG_NOSKILL = f"runs/livemath_noskill_{MODEL_TAG}_s0"
 OUT = Path("runs/control_catchall")
@@ -68,15 +71,19 @@ async def main():
     print(f"대조 문제 {len(tasks)}개 생성 (catch-all이 오답인 버전) → {OUT / 'test_control.jsonl'}")
 
     orig = json.loads(Path(ORIG_NOSKILL, "results.json").read_text(encoding="utf-8"))["test_scores"]
-    rows = {}
+    # 이미 평가한 설정은 다시 부르지 않음 (새로 생긴 실행만 추가 평가)
+    rows = json.loads((OUT / "results.json").read_text(encoding="utf-8")) if (OUT / "results.json").exists() else {}
     for name, run in RUNS.items():
+        if name in rows:
+            print(f"[완료됨] {name}")
+            continue
         if run is None:
             skills = OUT / "empty_skills"
             skills.mkdir(exist_ok=True)
             orig_scores = orig
         else:
             skills = Path(run, "skills")
-            if not skills.exists():
+            if not Path(run, "results.json").exists():
                 print(f"[건너뜀] {run} 없음")
                 continue
             orig_scores = json.loads(Path(run, "results.json").read_text(encoding="utf-8"))["test_scores"]
