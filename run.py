@@ -20,14 +20,14 @@ if __name__ == "__main__":
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--iters", type=int, default=config.ITERATIONS)
     ap.add_argument("--out", default="runs")
-    ap.add_argument("--gating", choices=["orig", "cf"], default="orig",
+    ap.add_argument("--gating", choices=["orig", "cf", "veto"], default="orig",
                     help="orig: val로만 채택 판단 / cf: val + 반례 val(catch-all이 오답)로 판단")
     a = ap.parse_args()
 
     tag = "mock" if config.MOCK else config.MODEL
-    suffix = "_cfgate" if a.gating == "cf" else ""
+    suffix = {"orig": "", "cf": "_cfgate", "veto": "_vetogate"}[a.gating]
     run_dir = Path(a.out) / f"{Path(a.data).name}_{a.method}{suffix}_{tag}_s{a.seed}"
-    if a.gating == "cf" and not (Path(a.data) / "val_cf.jsonl").exists():
+    if a.gating in ("cf", "veto") and not (Path(a.data) / "val_cf.jsonl").exists():
         raise SystemExit("반례 val이 없습니다. 먼저 python make_cf_val.py 를 실행하세요.")
     if (run_dir / "results.json").exists():
         raise SystemExit(f"{run_dir} 에 이미 결과가 있습니다. 다른 seed를 쓰거나 폴더를 옮기세요.")

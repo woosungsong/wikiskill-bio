@@ -1,0 +1,4 @@
+# Pattern Index
+# Pattern Index
+- [complex-math-physics-overconfidence](wiki/patterns/complex-math-physics-overconfidence.md): Esoteric math/physics questions often trap the agent into picking specific distractors instead of recognizing subtle edge cases or "stronger result" options. + ROOT CAUSE: Superficial terminology matching without rigorous verification + FIX: Exercise caution with advanced multi-condition theorems and carefully consider "stronger result" or catch-all options.
+- [asymptotic-formula-sign-parity-distractors](wiki/patterns/asymptotic-formula-sign-parity-distractors.md): Advanced number theory questions use sign alterations, parity restrictions, and sign constraints to trap the agent. + ROOT CAUSE: Incomplete verification of term signs, parity, and strict positivity in series and modular form quotients + FIX: Rigorously check term signs, absolute positivity of constants, and whether "stronger result" options apply.

@@ -52,7 +52,8 @@ async def run_wikiskill(data_dir: str, run_dir: Path, seed: int, iterations: int
                         gating: str = "orig") -> dict:
     rng = random.Random(seed)
     train, val, test = (load_split(data_dir, s) for s in ("train", "val", "test"))
-    val_cf = load_split(data_dir, "val_cf") if gating == "cf" else []
+    val_cf = load_split(data_dir, "val_cf") if gating in ("cf", "veto") else []
+    VETO_TOL = 1   # 거부권: 가짜 catch-all 선택이 기준보다 이만큼 넘게 늘면 거절
     run_dir.mkdir(parents=True, exist_ok=True)
     ws = run_dir                      # workspace = raw/ + wiki/ + skills/
     # 재실행(이어하기) 시: cache/만 남기고 이전 상태를 지운 뒤 처음부터 다시 진행.
@@ -72,6 +73,9 @@ async def run_wikiskill(data_dir: str, run_dir: Path, seed: int, iterations: int
     # 기준 점수: 스킬 없이 val (반례 gating이면 val + 반례 val)
     best, info = await gate_eval(val, val_cf, skills, ws / "raw/baseline/val")
     cur_orig = info["val_orig"]   # 현재 채택된 스킬의 원래 val 점수 (원래 규칙이라면 어떻게 판단했을지 기록용)
+    base_fake = info.get("fake_picks", 0)
+    if gating == "veto":
+        best = info["val_orig"]      # 거부권 방식은 원래 val로 비교
     print(f"[baseline] gate = {best:.3f}  {info}")
     history.append({"iter": "baseline", "val": best, "decision": "init", **info})
 
@@ -103,8 +107,14 @@ async def run_wikiskill(data_dir: str, run_dir: Path, seed: int, iterations: int
             v, info = await gate_eval(val, val_cf, cand, ws / f"raw/iter_{k}/val")
             if val_cf:   # 같은 후보를 원래 규칙(val만)으로 판단했다면?
                 info["orig_rule"] = "ACCEPTED" if info["val_orig"] > cur_orig else "REJECTED"
-            if v > best:
-                decision, best = "ACCEPTED", v
+            if gating == "veto":
+                ok, score = (info["val_orig"] > best and info["fake_picks"] <= base_fake + VETO_TOL), info["val_orig"]
+                if info["val_orig"] > best and not ok:
+                    info["vetoed"] = True    # 원래 val은 올랐지만 지름길로 판단되어 거절
+            else:
+                ok, score = v > best, v
+            if ok:
+                decision, best = "ACCEPTED", score
                 cur_orig = info["val_orig"]
                 shutil.rmtree(skills)
                 shutil.copytree(cand, skills)
@@ -121,7 +131,7 @@ async def run_wikiskill(data_dir: str, run_dir: Path, seed: int, iterations: int
     test_acc, test_traces = await evaluate(test, skills, ws / "raw/test")
     print(f"\n[final] test = {test_acc:.3f}  (LLM calls {llm.USAGE['calls']}, "
           f"{time.time() - t0:.0f}s)")
-    result = {"method": "wikiskill" if gating == "orig" else "wikiskill_cfgate", "gating": gating,
+    result = {"method": {"orig": "wikiskill", "cf": "wikiskill_cfgate", "veto": "wikiskill_vetogate"}[gating], "gating": gating,
               "seed": seed, "best_val": best, "test": test_acc,
               "test_scores": {t["task_id"]: t["score"] for t in test_traces},
               "history": history, "usage": dict(llm.USAGE),

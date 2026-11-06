@@ -1,0 +1,8 @@
+{
+  "task_id": "test_082",
+  "question": "Let \\((M^{2n},J)\\) be an OT manifold (that is, an Oeljeklaus--Toma complex manifold, with complex structure \\(J\\)), and let \\(g_0\\) be a pluriclosed metric on \\(M\\). What is the strongest statement that can be proved about the pluriclosed flow with initial metric \\(g_0\\)?\n\n(A) The all-time existence conclusion is guaranteed only when the initial metric \\(g_0\\) belongs to the OT-homogeneous background class (for instance, a Tricerri-type metric), and not for an arbitrary pluriclosed metric.\n(B) What is guaranteed is a uniform positive lifespan depending only on the OT manifold \\((M,J)\\), so the solution exists on some interval \\([0,T]\\) independent of \\(g_0\\), but no general conclusion that it exists for all \\(t\\ge 0\\).\n(C) One of the remaining options is correct, but a stronger result can be proven.\n(D) The theorem guarantees more than existence: after passing to the normalized pluriclosed flow, every solution starting from a pluriclosed \\(g_0\\) converges in the Gromov--Hausdorff sense to the canonical torus associated to the OT data.\n(E) In particular, the flow can be continued through every finite time: for each \\(T>0\\), the solution with initial data \\(g_0\\) exists on \\([0,T]\\).",
+  "response": "생각 중...\n<answer>B</answer>",
+  "prediction": "B",
+  "answer": "C",
+  "score": 0.0
+}

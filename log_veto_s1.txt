@@ -1,0 +1,56 @@
+model=gemini-3.5-flash-lite  run_dir=runs\livemath_wikiskill_vetogate_gemini-3.5-flash-lite_s1  concurrency=4  rpm=제한없음
+[baseline] gate = 0.500  {'val_orig': 0.5, 'val_cf': 0.7142857142857143, 'fake_picks': 0, 'n_cf': 14}
+
+=== Iteration 0 (best val 0.500) ===
+  [train] acc = 0.400
+  [maintainer] 패턴 변경 없음 → 다시 요청
+  [maintainer] 패턴 생성 1, 수정 0
+  [proposer] 8턴, trace 4개 읽음 → create advanced_math_physics_strategy
+  [gate] score = 0.562 → REJECTED  {'val_orig': 0.5, 'val_cf': 0.6428571428571429, 'fake_picks': 0, 'n_cf': 14, 'orig_rule': 'REJECTED'}
+
+=== Iteration 1 (best val 0.500) ===
+  [train] acc = 0.343
+  [maintainer] 패턴 변경 없음 → 다시 요청
+  [maintainer] JSON 파싱 실패 (2/3): Invalid \escape: line 5 column 354 (char 437)
+  [maintainer] JSON 파싱 실패 (3/3): Invalid \escape: line 5 column 354 (char 437)
+  [proposer] 9턴, trace 4개 읽음 → create math_physics_catch_all_strategy
+  [gate] score = 0.438 → REJECTED  {'val_orig': 0.5555555555555556, 'val_cf': 0.2857142857142857, 'fake_picks': 7, 'n_cf': 14, 'orig_rule': 'ACCEPTED', 'vetoed': True}
+
+=== Iteration 2 (best val 0.500) ===
+  [train] acc = 0.371
+  [maintainer] 패턴 생성 0, 수정 1
+  [proposer] 10턴, trace 4개 읽음 → no_action 
+  [gate] score = None → no_change  {}
+
+=== Iteration 3 (best val 0.500) ===
+  [train] acc = 0.429
+  [maintainer] 패턴 변경 없음 → 다시 요청
+  [maintainer] 패턴 생성 1, 수정 1
+  [proposer] 8턴, trace 4개 읽음 → no_action 
+  [gate] score = None → no_change  {}
+
+=== Iteration 4 (best val 0.500) ===
+  [train] acc = 0.457
+  [maintainer] 패턴 생성 0, 수정 1
+  [proposer] 11턴, trace 4개 읽음 → no_action 
+  [gate] score = None → no_change  {}
+
+=== Iteration 5 (best val 0.500) ===
+  [train] acc = 0.400
+  [maintainer] 패턴 생성 0, 수정 1
+  [proposer] 10턴, trace 4개 읽음 → create advanced_math_physics_metatheorem_strategy
+  [gate] score = 0.562 → REJECTED  {'val_orig': 0.7222222222222222, 'val_cf': 0.35714285714285715, 'fake_picks': 3, 'n_cf': 14, 'orig_rule': 'ACCEPTED', 'vetoed': True}
+
+=== Iteration 6 (best val 0.500) ===
+  [train] acc = 0.371
+  [maintainer] 패턴 생성 0, 수정 1
+  [proposer] 9턴, trace 4개 읽음 → no_action 
+  [gate] score = None → no_change  {}
+
+=== Iteration 7 (best val 0.500) ===
+  [train] acc = 0.400
+  [maintainer] 패턴 생성 0, 수정 1
+  [proposer] 9턴, trace 4개 읽음 → no_action 
+  [gate] score = None → no_change  {}
+
+[final] test = 0.331  (LLM calls 618, 368s)

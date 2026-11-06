@@ -22,7 +22,8 @@ from harness.stats import paired_bootstrap
 
 SEEDS = (0, 1, 2)
 GATES = {"orig": ("livemath_wikiskill_{m}_s{s}", "wikiskill_s{s}"),
-         "cf": ("livemath_wikiskill_cfgate_{m}_s{s}", "wikiskill_cfgate_s{s}")}
+         "cf": ("livemath_wikiskill_cfgate_{m}_s{s}", "wikiskill_cfgate_s{s}"),
+         "veto": ("livemath_wikiskill_vetogate_{m}_s{s}", "wikiskill_vetogate_s{s}")}
 
 test = load_split("data/livemath", "test")
 catch_ids = [t["id"] for t in test if PAT.search(t["input"])]
@@ -77,15 +78,16 @@ print()
 for g, m in summary.items():
     print(f"{g:<7} 평균({m['n_seeds']}회): test {m['test']:.3f} · 공정 세트 {m['fair_acc']:.3f} · 가짜 선택 {m['fake']:.1f}/58 · 채택 {m['accepted']:.1f}")
 
-if done["orig"] and done["cf"]:
-    d_fair, p_fair = paired_bootstrap(mean_items(done["orig"], "_fair"), mean_items(done["cf"], "_fair"))
-    # 가짜 선택은 낮을수록 좋으므로 부호를 바꿔 '감소량'으로 검정
-    neg = lambda d: {i: -v for i, v in d.items()}
-    d_fake, p_fake = paired_bootstrap(neg(mean_items(done["orig"], "_fake")), neg(mean_items(done["cf"], "_fake")))
-    print(f"\n공정 세트 정확도 (반례 - 원래) = {d_fair:+.3f}, paired bootstrap p = {p_fair:.3f}")
-    print(f"가짜 catch-all 선택률 감소 (원래 - 반례) = {d_fake:+.3f}, paired bootstrap p = {p_fake:.3f}")
-    summary["test_fair"] = {"diff": d_fair, "p": p_fair}
-    summary["test_fake_reduction"] = {"diff": d_fake, "p": p_fake}
+neg = lambda d: {i: -v for i, v in d.items()}
+for g in ("cf", "veto"):
+    if done["orig"] and done[g]:
+        d_fair, p_fair = paired_bootstrap(mean_items(done["orig"], "_fair"), mean_items(done[g], "_fair"))
+        # 가짜 선택은 낮을수록 좋으므로 부호를 바꿔 '감소량'으로 검정
+        d_fake, p_fake = paired_bootstrap(neg(mean_items(done["orig"], "_fake")), neg(mean_items(done[g], "_fake")))
+        print(f"\n[{g}] 공정 세트 정확도 ({g} - 원래) = {d_fair:+.3f}, paired bootstrap p = {p_fair:.3f}")
+        print(f"[{g}] 가짜 catch-all 선택률 감소 (원래 - {g}) = {d_fake:+.3f}, paired bootstrap p = {p_fake:.3f}")
+        summary[f"{g}_fair"] = {"diff": d_fair, "p": p_fair}
+        summary[f"{g}_fake_reduction"] = {"diff": d_fake, "p": p_fake}
 
 clean = {g: {s: ({k: v for k, v in r.items() if not k.startswith("_")} if r else None) for s, r in rows[g].items()} for g in GATES}
 Path("runs/gating_compare.json").write_text(json.dumps({"per_seed": clean, "summary": summary}, ensure_ascii=False, indent=2), encoding="utf-8")

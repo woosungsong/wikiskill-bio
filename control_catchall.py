@@ -34,6 +34,9 @@ RUNS = {
     "wikiskill_cfgate_s0": f"runs/livemath_wikiskill_cfgate_{MODEL_TAG}_s0",
     "wikiskill_cfgate_s1": f"runs/livemath_wikiskill_cfgate_{MODEL_TAG}_s1",
     "wikiskill_cfgate_s2": f"runs/livemath_wikiskill_cfgate_{MODEL_TAG}_s2",
+    "wikiskill_vetogate_s0": f"runs/livemath_wikiskill_vetogate_{MODEL_TAG}_s0",
+    "wikiskill_vetogate_s1": f"runs/livemath_wikiskill_vetogate_{MODEL_TAG}_s1",
+    "wikiskill_vetogate_s2": f"runs/livemath_wikiskill_vetogate_{MODEL_TAG}_s2",
 }
 ORIG_NOSKILL = f"runs/livemath_noskill_{MODEL_TAG}_s0"
 OUT = Path("runs/control_catchall")

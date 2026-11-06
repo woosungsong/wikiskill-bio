@@ -40,5 +40,23 @@
     "control_acc": 0.6206896551724138,
     "fake_catch_picks": 0,
     "n": 58
+  },
+  "wikiskill_vetogate_s0": {
+    "orig_acc": 0.5862068965517241,
+    "control_acc": 0.603448275862069,
+    "fake_catch_picks": 0,
+    "n": 58
+  },
+  "wikiskill_vetogate_s1": {
+    "orig_acc": 0.6724137931034483,
+    "control_acc": 0.5689655172413793,
+    "fake_catch_picks": 0,
+    "n": 58
+  },
+  "wikiskill_vetogate_s2": {
+    "orig_acc": 0.5862068965517241,
+    "control_acc": 0.6724137931034483,
+    "fake_catch_picks": 0,
+    "n": 58
   }
 }

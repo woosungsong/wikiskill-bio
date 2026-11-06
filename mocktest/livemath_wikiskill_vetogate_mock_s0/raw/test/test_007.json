@@ -1,0 +1,8 @@
+{
+  "task_id": "test_007",
+  "question": "Let \\(L\\) be a link in \\(S^3\\) that is non-split (it cannot be separated into two nonempty parts by a 2-sphere), nontrivial (not an unlink), and not the Hopf link. Let \\(c(L)\\) denote the crossing number of \\(L\\), i.e. the minimum number of crossings in any diagram of \\(L\\). Let \\(\\alpha_3(L)\\) denote the three-page index of \\(L\\), meaning the minimal number of arcs needed to represent \\(L\\) in a three-page presentation. What is the strongest statement that can be proved about the explicit inequality relating \\(\\alpha_3(L)\\) and \\(c(L)\\) under these hypotheses?\n\n(A) \\[\\alpha_3(L)\\le 3c(L)-2.\\]\n(B) \\[\\alpha_3(L)=3c(L)-1.\\]\n(C) \\[\\alpha_3(L)\\le 3c(L)-1\\quad\\text{for every non-split, nontrivial link }L.\\]\n(D) \\[\\alpha_3(L)\\le 3c(L).\\]\n(E) \\[\\alpha_3(L)\\le 3c(L)-1.\\]",
+  "response": "생각 중...\n<answer>B</answer>",
+  "prediction": "B",
+  "answer": "E",
+  "score": 0.0
+}

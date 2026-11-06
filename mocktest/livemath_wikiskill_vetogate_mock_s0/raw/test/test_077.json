@@ -1,0 +1,8 @@
+{
+  "task_id": "test_077",
+  "question": "A consistently oriented double ray is a two-way infinite directed path whose edges all point coherently along the path, and a one-ended digraph is a digraph whose underlying undirected graph has exactly one end. Here, saying that the consistently oriented double ray is ubiquitous means that whenever a digraph contains, for every n\\in\\mathbb{N}, n pairwise disjoint copies of a consistently oriented double ray, it must contain infinitely many pairwise disjoint such copies. Which statement is equivalent to saying that the consistently oriented double ray is ubiquitous?\n\n(A) The consistently oriented double ray is ubiquitous when restricted to the class of strongly connected one-ended digraphs.\n(B) One of the remaining options is correct, but a stronger result can be proven.\n(C) For every fixed n\\in\\mathbb{N}, every one-ended digraph containing n pairwise disjoint copies of a consistently oriented double ray contains infinitely many pairwise disjoint such copies.\n(D) The consistently oriented double ray is ubiquitous when restricted to the class of one-ended digraphs in which every vertex has finite indegree and finite outdegree.\n(E) If the consistently oriented double ray is ubiquitous, then it is ubiquitous when restricted to the class of one-ended digraphs.",
+  "response": "생각 중...\n<answer>D</answer>",
+  "prediction": "D",
+  "answer": "B",
+  "score": 0.0
+}

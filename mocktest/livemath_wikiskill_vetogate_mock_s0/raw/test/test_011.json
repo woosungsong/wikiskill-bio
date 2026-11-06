@@ -1,0 +1,8 @@
+{
+  "task_id": "test_011",
+  "question": "Let $(M^n,g,E)$ be a spin generalized asymptotically flat manifold with nonnegative scalar curvature, where this means that $(M,g)$ is a complete boundaryless Riemannian $n$-manifold ($n\\ge 3$), $E$ is an asymptotically flat end of $(M,g)$, and $R(g)\\in L^1(E,g)$. Let $m(M,g,E)$ denote the mass of the end $E$, and let $\\mathfrak c(M,g,E)$ denote its capacity. What is the strongest statement that can be proved about the quantitative relationship between $m(M,g,E)$ and $\\mathfrak c(M,g,E)$ for every such manifold?\n\n(A) One of the remaining options is correct, but a stronger result can be proven.\n(B) $$m(M,g,E)\\ge 2\\mathfrak c(M,g,E),\\quad\\text{and if equality holds then }(M,g)\\text{ is isometric to }\\mathbb R^n\\setminus S\\text{ for some bounded closed }S\\subset\\mathbb R^n.$$\n(C) $$m(M,g,E)\\ge 2\\mathfrak c(M,g,E),\\quad\\text{provided }(M,g)\\text{ has only one end.}$$\n(D) $$m(M,g,E)\\ge \\mathfrak c(M,g,E).$$\n(E) $$m(M,g,E)\\ge 0.$$",
+  "response": "생각 중...\n<answer>A</answer>",
+  "prediction": "A",
+  "answer": "A",
+  "score": 1.0
+}

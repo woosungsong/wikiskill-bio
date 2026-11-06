@@ -1,0 +1,8 @@
+{
+  "task_id": "test_123",
+  "question": "Let k\\in\\{2,3\\} and let H\\subseteq \\binom{[n]}{k} be a shifted k-uniform hypergraph on [n]=\\{1,\\dots,n\\}, meaning that whenever \\{s_1<\\cdots<s_k\\}\\in H and r_i\\le s_i for all i, then \\{r_1<\\cdots<r_k\\}\\in H. Write\n\\[\nM(H)=\\{G\\subseteq \\tbinom{[n]}{k}:\\ \\Delta^e(G)=H\\},\n\\]\nwhere \\Delta^e denotes exterior algebraic shifting, and call H matroidal if M(H) is the set of bases of a matroid. Which statement is equivalent to H being matroidal?\n\n(A) One of the remaining options is correct, but a stronger result can be proven.\n(B) There exists a permutation \\(\\pi\\in S_n\\) such that \\(\\pi(H)=\\{\\pi(T):T\\in H\\}\\) is an initial lex-segment of \\(\\binom{[n]}{k}\\); equivalently, it is enough for H to be relabel-isomorphic to an initial lex-segment.\n(C) For each i\\in[n], the subfamily \\(\\{e\\setminus\\{i\\}: \\min(e)=i,\\ e\\in H\\}\\subseteq \\binom{\\{i+1,\\dots,n\\}}{k-1}\\) is an initial lex-segment; equivalently, within each block of hyperedges having the same smallest vertex, H is lex-initial.\n(D) For every \\(i\\in[n]\\), the link \\(\\operatorname{lk}_H(i)=\\{e\\setminus\\{i\\}: i\\in e\\in H\\}\\subseteq \\binom{[n]\\setminus\\{i\\}}{k-1}\\) is an initial lex-segment; equivalently, a vertexwise lex-initial condition already characterizes matroidality.\n(E) The hyperedges of H form an initial colex-segment; equivalently, there exists m such that H consists of exactly the first m elements of \\binom{[n]}{k} in colexicographic order.",
+  "response": "생각 중...\n<answer>C</answer>",
+  "prediction": "C",
+  "answer": "A",
+  "score": 0.0
+}
