@@ -1,0 +1,8 @@
+{
+  "task_id": "test_093",
+  "question": "Let \\(q(G)\\) denote the largest eigenvalue of the signless Laplacian of a graph \\(G\\). Suppose \\(G\\) is a connected outerplanar graph of order \\(n\\) (that is, with \\(n\\) vertices) that is \\(C_\\ell\\)-free, where \\(\\ell\\ge 3\\). Let \\(P_t\\) be the path on \\(t\\) vertices, let \\(\\alpha P_{\\ell-2}\\) mean the disjoint union of \\(\\alpha\\) copies of \\(P_{\\ell-2}\\), let \\(\\cup\\) denote disjoint union, and let \\(\\vee\\) denote graph join. Define\n\\[\n\\alpha=\\left\\lfloor \\frac{n-1}{\\ell-2}\\right\\rfloor,\\qquad r=n-1-\\alpha(\\ell-2),\n\\]\nand, if \\(r=0\\), interpret \\(P_r=P_0\\) as the empty graph. Which quantitative estimate holds for \\(q(G)\\)?\n\n(A) \\(q(G)\\le q\\bigl(K_1\\vee (\\alpha P_{\\ell-2}\\cup P_r)\\bigr)\\), and equality holds whenever \\(G\\) has the same degree sequence as \\(K_1\\vee (\\alpha P_{\\ell-2}\\cup P_r)\\).\n(B) One of the remaining options is correct, but a stronger result can be proven.\n(C) \\(q(G)\\le q\\bigl(K_1\\vee (\\alpha P_{\\ell-2}\\cup P_r)\\bigr)\\), with equality if and only if \\(G\\) has a dominating vertex \\(v\\) such that the components of \\(G-v\\) have orders \\(\\ell-2,\\ldots,\\ell-2,r\\).\n(D) \\(q(G)\\le q\\bigl(K_1\\vee (\\alpha P_{\\ell-2}\\cup rP_1)\\bigr)\\), where \\(rP_1\\) denotes the disjoint union of \\(r\\) copies of \\(P_1\\); with equality if and only if \\(G\\cong K_1\\vee (\\alpha P_{\\ell-2}\\cup rP_1)\\).\n(E) \\(q(G)\\le q\\bigl(K_1\\vee (\\alpha P_{\\ell-2}\\cup P_r)\\bigr)\\).",
+  "response": "생각 중...\n<answer>C</answer>",
+  "prediction": "C",
+  "answer": "B",
+  "score": 0.0
+}

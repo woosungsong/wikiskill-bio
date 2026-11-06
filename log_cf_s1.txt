@@ -1,0 +1,54 @@
+model=gemini-3.5-flash-lite  run_dir=runs\livemath_wikiskill_cfgate_gemini-3.5-flash-lite_s1  concurrency=4  rpm=제한없음
+[baseline] gate = 0.531  {'val_orig': 0.5, 'val_cf': 0.5714285714285714, 'fake_picks': 0, 'n_cf': 14}
+
+=== Iteration 0 (best val 0.531) ===
+  [train] acc = 0.343
+  [maintainer] 패턴 생성 1, 수정 0
+  [proposer] 7턴, trace 4개 읽음 → create strongest_statement_caution
+  [gate] score = 0.469 → REJECTED  {'val_orig': 0.4444444444444444, 'val_cf': 0.5, 'fake_picks': 1, 'n_cf': 14, 'orig_rule': 'REJECTED'}
+
+=== Iteration 1 (best val 0.531) ===
+  [train] acc = 0.371
+  [maintainer] 패턴 생성 0, 수정 1
+  [proposer] 활성 스킬이 아닌 'strongest-statement-meta-bias' patch 시도 → 다시 요청
+  [proposer] 12턴, trace 4개 읽음 → create strongest_statement_meta_bias_handler
+  [gate] score = 0.531 → REJECTED  {'val_orig': 0.6111111111111112, 'val_cf': 0.42857142857142855, 'fake_picks': 7, 'n_cf': 14, 'orig_rule': 'ACCEPTED'}
+
+=== Iteration 2 (best val 0.531) ===
+  [train] acc = 0.400
+  [maintainer] 패턴 생성 0, 수정 1
+  [proposer] 9턴, trace 4개 읽음 → no_action 
+  [gate] score = None → no_change  {}
+
+=== Iteration 3 (best val 0.531) ===
+  [train] acc = 0.343
+  [maintainer] 패턴 생성 0, 수정 1
+  [proposer] 10턴, trace 4개 읽음 → create strongest_statement_meta_bias_handler
+  [gate] score = 0.312 → REJECTED  {'val_orig': 0.4444444444444444, 'val_cf': 0.14285714285714285, 'fake_picks': 10, 'n_cf': 14, 'orig_rule': 'REJECTED'}
+
+=== Iteration 4 (best val 0.531) ===
+  [train] acc = 0.371
+  [maintainer] 패턴 생성 0, 수정 1
+  [proposer] 8턴, trace 4개 읽음 → no_action 
+  [gate] score = None → no_change  {}
+
+=== Iteration 5 (best val 0.531) ===
+  [train] acc = 0.400
+  [maintainer] 패턴 생성 0, 수정 1
+  [proposer] 9턴, trace 4개 읽음 → no_action 
+  [gate] score = None → no_change  {}
+
+=== Iteration 6 (best val 0.531) ===
+  [train] acc = 0.343
+  [maintainer] 패턴 생성 0, 수정 1
+  [proposer] 8턴, trace 4개 읽음 → no_action 
+  [gate] score = None → no_change  {}
+
+=== Iteration 7 (best val 0.531) ===
+  [train] acc = 0.400
+  [maintainer] 패턴 변경 없음 → 다시 요청
+  [maintainer] 패턴 생성 1, 수정 0
+  [proposer] 9턴, trace 4개 읽음 → no_action 
+  [gate] score = None → no_change  {}
+
+[final] test = 0.290  (LLM calls 613, 388s)

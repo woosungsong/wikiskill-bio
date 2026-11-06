@@ -1,0 +1,8 @@
+{
+  "task_id": "test_009",
+  "question": "Let $R$ be a ring, let $\\mathsf D(R)$ denote the derived category of $R$-modules, and write $\\mathsf{pgdim}(-)$ for projective generating dimension. What is the strongest statement that can be proved about the inequality between $\\mathsf{pgdim}(\\mathsf D(R))$ and $\\mathsf{pgdim}(R)$ for every ring $R$?\n\n(A) For every ring $R$ with $\\mathsf{pgdim}(R)\\geq 2$, one has $\\mathsf{pgdim}(\\mathsf D(R))\\geq 2$.\n(B) For every ring $R$ with $\\mathsf{pgdim}(R)\\geq 2$, one has $\\mathsf{pgdim}(\\mathsf D(R)) \\leq \\mathsf{pgdim}(R)-1$.\n(C) For every ring $R$ with $\\mathsf{pgdim}(R)\\geq 2$, one has $1\\leq \\mathsf{pgdim}(\\mathsf D(R)) \\leq \\mathsf{pgdim}(R)-1$.\n(D) For every ring $R$, one has $\\mathsf{pgdim}(\\mathsf D(R)) \\geq \\mathsf{pgdim}(R)$.\n(E) For every ring $R$, one has $\\mathsf{pgdim}(\\mathsf D(R)) \\leq \\mathsf{pgdim}(R)$.",
+  "response": "생각 중...\n<answer>B</answer>",
+  "prediction": "B",
+  "answer": "D",
+  "score": 0.0
+}

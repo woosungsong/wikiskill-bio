@@ -1,0 +1,8 @@
+{
+  "task_id": "test_083",
+  "question": "Fix integers $r,\\ell\\ge 3$. Run the random greedy high-girth $r$-clique removal process on the vertex set $[n]=\\{1,\\dots,n\\}$: successively choose $r$-cliques at random so that the chosen cliques, viewed as the edges of an $r$-uniform hypergraph on $[n]$, form a linear $r$-graph (that is, any two distinct chosen $r$-cliques share at most one vertex) of girth greater than $\\ell$, and stop when no further choice is possible. Let $M$ denote the number of chosen $r$-cliques, equivalently the number of edges in the resulting linear $r$-graph, when the process terminates. What is the strongest statement that can be proved about the asymptotic lower bound for $M$ as $n\\to\\infty$?\n\n(A) One of the remaining options is correct, but a stronger result can be proven.\n(B) With high probability,\n\\[\nM\\ge n^{\\,1+\\frac{1}{\\ell-1}-o(1)}.\n\\]\n(C) There exists a positive constant $\\lambda=\\lambda(\\ell)$ such that, with high probability,\n\\[\nM\\ge n^{\\,1+\\frac{1}{\\ell-1}-\\lambda\\frac{\\log\\log\\log n}{\\log n}}.\n\\]\n(D) For every fixed positive constant $\\lambda$, with high probability,\n\\[\nM\\ge n^{\\,1+\\frac{1}{\\ell-1}-\\lambda\\frac{\\log\\log n}{\\log n}}.\n\\]\n(E) There exists a positive constant $\\lambda=\\lambda(\\ell)$ such that, with high probability,\n\\[\nM\\ge n^{\\,1+\\frac{1}{\\ell-1}-\\lambda\\frac{1}{\\log n}}.\n\\]",
+  "response": "생각 중...\n<answer>D</answer>",
+  "prediction": "D",
+  "answer": "A",
+  "score": 0.0
+}

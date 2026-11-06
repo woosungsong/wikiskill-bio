@@ -1,0 +1,8 @@
+{
+  "task_id": "test_013",
+  "question": "Let $3\\le n\\le 7$ and $1\\le m\\le n-2$. Suppose $M^n$ is a closed, orientable, connected spin manifold with Riemannian metric $g$, and let $\\psi\\in C^\\infty(M)$ satisfy\n\\[\n-\\Delta_M\\psi-\\frac12|D_M\\psi|^2+\\frac12\\bigl(R_M-(n-m)(n-m-1)\\bigr)\\ge 0.\n\\]\nAssume there is a smooth map\n\\[\n\\Phi:(M,g)\\to \\bigl(S^{n-m}\\times \\mathbb T^m,\\ g_{S^{n-m}}+g_{\\mathbb T^m}\\bigr)\n\\]\nof nonzero degree, where $\\mathbb T^m=\\mathbb R^m/\\mathbb Z^m$, $g_{S^{n-m}}$ is the standard round metric on $S^{n-m}$, and $g_{\\mathbb T^m}$ is the flat metric on $\\mathbb T^m$, such that the composition with the projection onto the sphere factor,\n\\[\n\\operatorname{pr}_{S^{n-m}}\\circ \\Phi:(M,g)\\to (S^{n-m},g_{S^{n-m}}),\n\\]\nis area non-increasing when $n-m\\ge 3$ and is $1$-Lipschitz when $n-m=2$. What is the strongest statement that can be proved about $(M^n,g)$ for every such choice of $(M,g)$?\n\n(A) $(M^n,g)$ is diffeomorphic to S^{n-m}\\times \\mathbb T^m$.\n(B) The universal cover of $(M^n,g)$ is diffeomorphic to $S^{n-m}\\times \\mathbb R^m$.\n(C) $(M^n,g)$ is isometric to $\\bigl(S^{n-m}\\times \\mathbb T^m,\\ g_{S^{n-m}}+g_{\\mathbb T^m}\\bigr)$.\n(D) One of the remaining options is correct, but a stronger result can be proven.\n(E) $(M^n,g)$ is isometrically covered by $\\bigl(S^{n-m}\\times \\mathbb R^m,\\ c\\,g_{S^{n-m}}+g_{\\mathbb R^m}\\bigr)$ for some constant $c>0$.",
+  "response": "생각 중...\n<answer>D</answer>",
+  "prediction": "D",
+  "answer": "D",
+  "score": 1.0
+}

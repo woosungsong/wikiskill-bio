@@ -1,0 +1,8 @@
+{
+  "task_id": "test_018",
+  "question": "Let $M$ be a closed hyperbolic $3$-manifold, and let $\\gamma\\subset M$ be a simple closed geodesic of length $\\ell$. Assume that $\\gamma$ has an embedded tubular neighborhood, with respect to the hyperbolic metric on $M$, of radius at least $R$, where $R\\in(0,1)$. The complement $M-\\gamma$ carries a unique hyperbolic metric. What is the strongest statement that can be proved about the quantitative estimate for $\\operatorname{vol}(M-\\gamma)$, with a constant independent of $M$, $\\gamma$, $\\ell$, and $R$?\n\n(A) There exists a constant $c>0$ such that for every such $M$, $\\gamma$, $\\ell$, and $R\\in(0,1)$, one has\n\\[\n\\operatorname{vol}(M-\\gamma)\\le \\operatorname{vol}(M)+c\\,\\ell\\,\\log\\!\\left(\\frac1R\\right).\n\\]\n(B) For every fixed $\\rho\\in(0,1)$ there exists a constant $c_\\rho>0$ such that for every such $M$, $\\gamma$, and $\\ell$, if $\\gamma$ has an embedded tubular neighborhood of radius at least $R\\ge \\rho$, then\n\\[\n\\operatorname{vol}(M-\\gamma)\\le \\operatorname{vol}(M)+c_\\rho\\ell.\n\\]\n(C) There exists a constant $c>0$ such that for every such $M$, $\\gamma$, $\\ell$, and $R\\in(0,1)$, one has\n\\[\n\\operatorname{vol}(M-\\gamma)\\le \\operatorname{vol}(M)+c\\ell.\n\\]\n(D) There exists a constant $c>0$ such that for every such $M$, $\\gamma$, $\\ell$, and $R\\in(0,1)$, one has\n\\[\n\\operatorname{vol}(M-\\gamma)\\le \\operatorname{vol}(M)+c\\,\\ell R.\n\\]\n(E) There exists a constant $c>0$ such that for every such $M$, $\\gamma$, $\\ell$, and $R\\in(0,1)$, one has\n\\[\n\\operatorname{vol}(M-\\gamma)\\le \\operatorname{vol}(M)+c\\frac{\\ell}{R}.\n\\]",
+  "response": "생각 중...\n<answer>D</answer>",
+  "prediction": "D",
+  "answer": "E",
+  "score": 0.0
+}

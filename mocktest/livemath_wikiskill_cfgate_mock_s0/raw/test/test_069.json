@@ -1,0 +1,8 @@
+{
+  "task_id": "test_069",
+  "question": "Let $k$ be a positive integer and let $\\Gamma$ be a finite graph. Say that $\\Gamma$ is $k$-set-homogeneous if, whenever two induced subgraphs of $\\Gamma$ on $k$ vertices are isomorphic, some automorphism of $\\Gamma$ maps the vertex set of one onto the vertex set of the other. Which statement is equivalent to $\\Gamma$ being $k$-set-homogeneous?\n\n(A) $\\Gamma$ is $k$-homogeneous; that is, every isomorphism between induced subgraphs of $\\Gamma$ on $k$ vertices extends to an automorphism of $\\Gamma$.\n(B) $\\Gamma$ is $(k-1)$-set-homogeneous; that is, whenever two induced subgraphs of $\\Gamma$ on at most $k-1$ vertices are isomorphic, some automorphism of $\\Gamma$ maps the vertex set of one onto the vertex set of the other.\n(C) $\\Gamma$ is $(k-1)$-homogeneous, and whenever two induced subgraphs of $\\Gamma$ on $k$ vertices are isomorphic, at least one isomorphism between them extends to an automorphism of $\\Gamma$; that is, every isomorphism between induced subgraphs on at most $k-1$ vertices extends, and for subgraphs on $k$ vertices existence of one extending isomorphism suffices.\n(D) $\\Gamma$ has the extension property only for automorphisms of a single $k$-vertex induced subgraph; that is, for every induced subgraph $\\Delta$ of $\\Gamma$ on $k$ vertices, every automorphism of $\\Delta$ extends to an automorphism of $\\Gamma$.\n(E) $\\Gamma$ is $k$-homogeneous with “induced” omitted; that is, every isomorphism between any pair of isomorphic subgraphs of $\\Gamma$ on $k$ vertices, whether or not they are induced, extends to an automorphism of $\\Gamma$.",
+  "response": "생각 중...\n<answer>B</answer>",
+  "prediction": "B",
+  "answer": "A",
+  "score": 0.0
+}

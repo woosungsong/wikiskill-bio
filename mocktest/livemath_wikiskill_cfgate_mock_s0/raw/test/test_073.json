@@ -1,0 +1,8 @@
+{
+  "task_id": "test_073",
+  "question": "Let $K_t$ denote the complete graph on $t$ vertices. For graphs $G$ and $H$, write $G\\rightarrow H$ to mean that every red-blue coloring of the edges of $G$ contains a monochromatic copy of $H$. What is the strongest statement that can be proved about this relation for every integer $k\\ge 2$?\n\n(A) For every integer $k\\ge 2$ there is a graph $G$ such that $G\\rightarrow K_{k-1}$.\n(B) For every integer $k\\ge 2$ there is a graph $G$ such that $G\\nrightarrow K_k$ and $G\\rightarrow (K_{R(k)-1},K_k)$, where $R(k)$ denotes the Ramsey number of $K_k$.\n(C) For every integer $k\\ge 2$ there is a graph $G$ such that $K_k\\nsubseteq G$ and $G\\rightarrow (K_{R(k)-1},K_{k-1})$, where $R(k)$ denotes the Ramsey number of $K_k$.\n(D) For every integer $k\\ge 2$ there is a graph $G$ such that $K_k\\nsubseteq G$ and $G\\rightarrow (K_k,K_{k-1})$.\n(E) One of the remaining options is correct, but a stronger result can be proven.",
+  "response": "생각 중...\n<answer>A</answer>",
+  "prediction": "A",
+  "answer": "E",
+  "score": 0.0
+}
