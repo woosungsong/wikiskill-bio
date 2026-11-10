@@ -20,3 +20,10 @@ Thumbs.db
 # ì‹¤íŒ¨/ì¤‘ë‹¨ëœ ëª¨ë¸ ì‹œë„ (ë¬´ë£Œ í‹°ì–´ í•œë„, ëª¨ë¸ ì¢…ë£Œ)
 runs/*gemini-2.5-flash*/
 runs/*gemini-3.8-flash*/
+
+# Çö¹Ì°æ ¿øº»°ú ºĞÇÒ Áß°£ ÆÄÀÏ (¿ë·® Å­, ¹Ì°ø°³ µ¥ÀÌÅÍ)
+*.tif
+*.tiff
+manual/cells/*_masks.npy
+manual/cells/crops/
+manual/cells/context/
