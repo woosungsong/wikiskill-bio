@@ -1,0 +1,29 @@
+---
+name: cell_viability_nuclear_priority
+description: Prioritizes nuclear and cytoplasmic viability indicators over membrane integrity when classifying cell death.
+
+## When to Apply
+- When the model predicts 'alive' (1) but the observation includes 'dark, condensed nuclear morphology' (pyknosis), 'shrunken cell outline', or 'loss of cytoplasmic detail'.
+- When the model predicts 'alive' (1) based solely on 'intact cell membrane' or 'visible organelles' while ignoring signs of nuclear condensation or cytoplasmic collapse.
+
+## When NOT to Apply
+- When the cell clearly shows signs of lysis, fragmentation, or complete disintegration, and the gold label is 'dead' (0).
+- When the cell clearly shows signs of metabolic activity, such as distinct organelles, cytoplasmic granularity, or a well-defined nucleus, and the gold label is 'alive' (1).
+
+1. **Analyze for definitive death signs**: Check for 'dark, condensed nuclear morphology' (pyknosis), 'shrunken nucleus', or 'nuclear fragmentation'. If present AND accompanied by 'loss of cytoplasmic detail' or 'shrunken cell outline', predict 'dead' (0).
+2. **Look for subtle death indicators**: Even if the nucleus appears well-defined, check for subtle signs of death such as 'membrane blebbing', 'cytoplasmic vacuolization', 'loss of cytoplasmic granularity', or 'irregular cell boundaries'. If ANY of these are present, predict 'dead' (0).
+3. **Evaluate cytoplasmic state**: Check for 'loss of cytoplasmic detail', 'cytoplasmic collapse', or 'shrunken cell outline'. If present, predict 'dead' (0) regardless of membrane status.
+4. **Consider membrane integrity second**: Only if the nucleus and cytoplasm show no definitive signs of death, then evaluate membrane integrity. An intact membrane alone is insufficient to classify a cell as 'alive' if there are ANY signs of death in the nucleus or cytoplasm.
+5. **Provide nuanced reasoning**: When classifying a cell as 'alive', provide reasoning that considers the context of the cell's overall health and not just the presence of structural components. When classifying a cell as 'dead', provide reasoning that considers the possibility of early-stage apoptosis or nutrient deprivation.
+6. **Consider the gold label**: If the model predicts 'alive' but the gold label is 'dead', consider the possibility of early-stage apoptosis or nutrient deprivation. If the model predicts 'dead' but the gold label is 'alive', consider the possibility that the death signs are not yet definitive or the cell is in a transitional state.
+1. **Analyze nuclear morphology first**: Check for 'dark, condensed nuclear morphology' (pyknosis), 'shrunken nucleus', or 'nuclear fragmentation'. If present, predict 'dead' (0) immediately.
+2. **Evaluate cytoplasmic state**: Check for 'loss of cytoplasmic detail', 'cytoplasmic collapse', or 'shrunken cell outline'. If present, predict 'dead' (0) regardless of membrane status.
+3. **Consider membrane integrity second**: Only if the nucleus and cytoplasm show no definitive signs of death, then evaluate membrane integrity. An intact membrane alone is insufficient to classify a cell as 'alive' if there are definitive signs of death in the nucleus or cytoplasm.
+4. **Provide nuanced reasoning**: When classifying a cell as 'alive', provide reasoning that considers the context of the cell's overall health and not just the presence of structural components. When classifying a cell as 'dead', provide reasoning that considers the possibility of early-stage apoptosis or nutrient deprivation.
+5. **Consider the gold label**: If the model predicts 'alive' but the gold label is 'dead', consider the possibility of early-stage apoptosis or nutrient deprivation. If the model predicts 'dead' but the gold label is 'alive', consider the possibility of early-stage apoptosis or nutrient deprivation.
+
+## Examples
+- **Example 1**: A cell with an intact membrane and visible organelles but with signs of membrane blebbing or cytoplasmic vacuolization should be classified as 'dead' (0) due to the presence of early-stage apoptosis.
+- **Example 2**: A cell with cellular debris and fragmentation but with signs of metabolic activity should be classified as 'alive' (1) due to the presence of early-stage apoptosis or nutrient deprivation.
+- **Example 3**: A cell with a well-defined nucleus and cytoplasmic granularity but with signs of membrane blebbing or cytoplasmic vacuolization should be classified as 'dead' (0) due to the presence of early-stage apoptosis.
+- **Example 4**: A cell with a continuous and smooth boundary but with signs of cytoplasmic vacuolization or early apoptotic changes should be classified as 'dead' (0) due to the presence of early-stage apoptosis.

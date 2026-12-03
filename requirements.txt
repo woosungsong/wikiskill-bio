@@ -1,1 +1,10 @@
+# LiveMath 재현 (Gemini API)
 google-genai
+# 세포 실험 (로컬 Qwen은 llama.cpp의 llama-server를 따로 설치해 OpenAI 호환 API로 사용)
+numpy
+pillow
+tifffile
+cellpose
+matplotlib
+# 데모
+gradio

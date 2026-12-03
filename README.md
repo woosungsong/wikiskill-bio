@@ -1,168 +1,138 @@
-# WikiSkill 재현 및 무염색 세포 생존 판별 확장 (컴공 졸업프로젝트)
+# 무염색 세포 생존 판별을 위한 스킬 진화 에이전트
 
-> 참고 논문: *WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill Evolution* (Google Research, arXiv:2608.27454, 2026)
-> 1차 피드백: "기존 방법을 먼저 자기 환경에서 구현(벤치마킹)할 것" → WikiSkill 재현부터 진행
+건국대학교 컴퓨터공학과 졸업프로젝트 (2026-2)
 
-## 목표
+텍스트 규칙(SKILL.md)만 반복해서 고쳐 LLM/VLM의 성능을 올리는 **WikiSkill**(Tang et al., 2026)을 직접 구현해 재현하고,
+재현에서 발견한 **지름길(shortcut) 문제를 막는 반례 gating**을 제안·검증한 뒤,
+이를 **염색 없는 명시야 세포 이미지의 생존/사멸 판별**에 적용했습니다.
 
-1. **재현**: WikiSkill을 직접 구현하고 LiveMathematicianBench에서 No skill 대비 향상 확인
-2. **검증·개선**: 향상의 원인 분석, 지름길(shortcut) 검증, 반례·노이즈에 강한 gating 개선
-3. **최종 목표**: 현미경 명시야 이미지에서 세포를 하나하나 분리해 **염색 없이 생존/사멸 판별**
-   - 연구 질문: 수학 문제에서 성능을 올린 WikiSkill 방식이 세포 생존 판별 성능도 올릴 수 있는가?
+> 참고 논문: L. Tang et al., *WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill Evolution*, arXiv:2608.27454, 2026
 
-## 현재 진행 상황 (2026-10-17)
+---
 
-| 단계 | 상태 |
+## 핵심 결과 요약
+
+| 실험 | 결과 |
 |---|---|
-| WikiSkill 루프 구현 (raw / wiki / skills, Maintainer, Proposer, gating) | ✅ 완료 |
-| LiveMath 데이터 변환 (보기 섞기 포함) | ✅ 완료 |
-| No skill 기준 점수 | ✅ 완료 (29.0%) |
-| WikiSkill 1차 실행 (v0) | ✅ 완료 (37.9%), 위키 누적 문제 발견 |
-| Maintainer JSON 파싱/재시도 수정 후 재실행 (v1) | ✅ 완료 (seed 0: 43.5%) |
-| seed 1, 2 반복 + paired bootstrap | ✅ 완료 (3회 평균 41.7%, p < 0.001) |
-| 향상 원인 분석 (문제 유형별) | ✅ 완료 (catch-all 보기 유형에서만 향상) |
-| catch-all 대조 실험 (지름길 검증) | ✅ 완료 (공정 세트 +8.9%p) |
-| 반례·노이즈에 강한 gating 개선 | ⬜ 구현 예정 |
-| 세포 생존 판별 파이프라인 (분할, 염색 기반 자동 라벨링) | ⬜ 예정 (10월 말 촬영) |
-| VLM + WikiSkill 세포 생존 판별 실험 | ⬜ 예정 |
+| WikiSkill 재현 (LiveMath, test 124) | No skill 29.0% → WikiSkill 41.7% (+12.6%p, p < 0.001, 3회 평균) |
+| 향상 원인 분석 | 향상은 항상 정답인 catch-all 보기가 있는 문제에서만 발생. 일부 seed의 스킬은 catch-all을 고르도록 유도 (지름길) |
+| 반례 gating (catch-all이 오답인 반례 val 14문제 추가) | 오답 catch-all 선택 8.3개 → 0~0.7개로 지름길 차단. 대신 test 정확도도 29.6~30.9%로 스킬 없음 수준 |
+| 세포 데이터 구축 | HaCaT 10× 명시야 2장 → Cellpose 분할 → 세포 344개 수동 라벨 (사용 322개: 생존 251 / 사멸 71) |
+| 세포 생존 판별 (3-fold 교차검증, test 322개 합산) | VLM 단독 64.2% / WikiSkill 64.0 ± 2.3% / 세포용 거부권 gating 64.1 ± 2.9% (balanced accuracy). **차이 없음** |
+| gating 분석 | val 향상 평균 +7.9%p가 test에서는 −0.3%p → 작은 val로 고른 스킬이 test로 일반화되지 않음 |
+| 사진 간 일반화 (B2로 학습 → live10 test, 48개) | 단독 30.7%, WikiSkill 45.4% → 처음 보는 사진에는 일반화되지 않음 |
 
-## 실험 설정
+결론: **작은 val로 스킬을 고르는 gating은 지름길과 우연에 취약**하다. 반례 gating은 지름길 스킬을 걸러내지만,
+그 자체로 성능을 올리지는 않는다. 현재 설정(Qwen3.5-4B, 세포 322개)에서 WikiSkill의 세포 판별 향상은 확인되지 않았다.
 
-- 모델: `gemini-3.5-flash-lite` (무료 티어 제약. 논문은 Gemini-3.5-Flash 사용)
-  - `gemini-3.8-flash`는 무료 티어 하루 요청 한도가 매우 낮아 사용 불가
-- 데이터: LiveMathematicianBench **아카이브 세트(2025-11 ~ 2026-02, 177문제)** → train 35 / val 18 / test 124
-  - 아카이브 문제 수가 논문 분할 합계(177)와 정확히 일치
-  - 원본은 정답이 모두 (A)라서 보기를 섞고 라벨을 다시 붙임 (seed 0)
-- 반복 8회, Maintainer 샘플은 실패 5 + 성공 3, trace당 15,000자 제한 (논문 부록 C와 동일)
-- 독립 실행 3회(seed 0, 1, 2), 통계는 paired bootstrap (1,000회)
-
-## 결과
-
-### 1. 재현 결과 (test 124문제)
-
-| 방법 | seed 0 | seed 1 | seed 2 | **평균** |
-|---|---|---|---|---|
-| 찍기 (보기 5개) | | | | 20.0% |
-| No skill | | | | **29.0%** |
-| WikiSkill v0 (위키 거의 누적 안 됨) | 37.9% | | | 37.9% |
-| **WikiSkill v1** | 43.5% | 43.5% | 37.9% | **41.7%** |
-
-- WikiSkill − No skill = **+12.6%p, paired bootstrap p < 0.001**
-- 논문(Gemini-3.5-Flash): 33.0% → 72.6%. 우리는 더 작은 Flash-Lite라 향상 폭이 작음
-- v0(37.9%) vs v1(43.5%): 위키가 제대로 누적될 때 향상이 더 큼 → 논문의 "위키가 중요하다" 주장과 일치 (seed 1개 기준)
-
-채택된 스킬 (`runs/livemath_wikiskill_gemini-3.5-flash-lite_s*/skills/`)
-
-| seed | 스킬 |
+| | |
 |---|---|
-| 0 | `extremal_option_skepticism` |
-| 1 | `math_multiple_choice_catch_all_verification` |
-| 2 | `advanced_math_asymptotics_and_bounds` (Iteration 4 수정에서 catch-all 확인 항목 추가) |
+| ![](figures/G7_gating_catchall_picks.png) | ![](figures/G14_hacat_cv_results.png) |
+| 반례 gating: catch-all 선택률 | 세포 교차검증 결과 |
+| ![](figures/G11_hacat_dataset.png) | ![](figures/G15_val_vs_test_gain.png) |
+| 세포 데이터 구축 과정 | val 향상 vs test 향상 |
 
-### 2. 향상 원인 분석
+---
 
-"One of the remaining options is correct, but a stronger result can be proven." 보기(**catch-all**)가 있는 문제는 177문제 중 85개이고, **85개 모두 이 보기가 정답**이다.
-
-| 방법 | catch-all 문제 (66) | 나머지 (58) | catch-all 선택 횟수 |
-|---|---|---|---|
-| No skill | 1.5% | 60.3% | 1 |
-| seed 0 | 33.3% | 55.2% | 22 |
-| seed 1 | 27.3% | 62.1% | 18 |
-| seed 2 | 19.7% | 58.6% | 13 |
-
-→ 향상분은 **전부 catch-all 문제**에서 나왔다. 모델이 원래 이 보기를 거의 고르지 않던 편향을 세 seed의 스킬 모두가 교정했다. 나머지 문제 정답률은 거의 그대로다.
-
-### 3. catch-all 대조 실험 (`control_catchall.py`)
-
-catch-all이 없는 test 58문제에서 오답 보기 하나를 catch-all 문장으로 바꿈 → 이번에는 catch-all이 **오답**.
-
-| 설정 | 원래 정답률 | 대조 정답률 | 변화 | 가짜 catch-all 선택 | 판정 |
-|---|---|---|---|---|---|
-| No skill | 60.3% | 63.8% | +3.4%p | 0 / 58 | catch-all을 안 고름 |
-| seed 0 | 55.2% | 43.1% | −12.1%p | 14 / 58 | **지름길** |
-| seed 1 | 62.1% | 56.9% | −5.2%p | 9 / 58 | 일부 지름길 |
-| seed 2 | 58.6% | 62.1% | +3.4%p | 2 / 58 | **실제로 구별** |
-
-**공정 세트** (catch-all이 정답인 66문제 + 오답인 58문제 = 124문제)
-
-| 방법 | 원래 test | 공정 세트 |
-|---|---|---|
-| No skill | 29.0% | 30.6% |
-| seed 0 / 1 / 2 | 43.5 / 43.5 / 37.9% | 37.9 / 41.1 / 39.5% |
-| **WikiSkill 평균** | 41.7% (+12.6%p) | **39.5% (+8.9%p)** |
-
-→ 향상 일부는 벤치마크 규칙성(지름길) 덕분이지만, 이를 빼도 **+8.9%p의 실제 향상**이 남는다.
-
-### 4. 발견한 한계
-
-- **val 노이즈**: val이 18문제라 1문제 = 5.6%p. 스킬이 없는 같은 조건에서도 baseline val이 seed별로 0.500 / 0.444로 다름 (temperature 0이어도 출력이 완전히 같지 않음). seed 2 Iteration 5~7에서 비슷한 수정안의 val이 0.444 → 0.611 → 0.389로 출렁임
-- **지름길 미검출**: val에 catch-all이 오답인 문제가 없어서, 원래 gating은 지름길 스킬과 진짜 스킬을 구별하지 못함
-
-→ 개선안: **반례가 섞인 val + 반복 평가로 gating**
-
-## 구조
+## 저장소 구조
 
 ```
-config.py            설정 (모델, 동시성, RPM, 하이퍼파라미터)
-llm.py               Gemini 호출 (재시도, 요청 속도 제한, 응답 캐시로 이어하기, MOCK)
-prepare_livemath.py  Hugging Face LiveMathematicianBench → data/livemath/*.jsonl
-control_catchall.py  catch-all 대조 실험 (지름길 검증)
-engine/              (담당 A) LLM 에이전트
-  prompts.py         논문 부록 E 프롬프트
-  agent.py           Inference Agent: 스킬만 보고 문제 풀기 (위키 접근 없음)
-  maintainer.py      Wiki Maintainer: 실패/성공 trace 분석 → 위키 패치
-  proposer.py        Skill Proposer: ReAct로 위키·trace를 읽고 스킬 수정안 1개
-  patch.py           append / replace / insert_after
-harness/             (담당 B) 실험 환경
-  evaluate.py        데이터 로딩, 채점, 병렬 평가
-  loop.py            진화 루프 + gating/rollback + skill-impact 기록 (이어하기 시 상태 초기화)
-  stats.py           결과표 + paired bootstrap
-run.py               실행 진입점
+.
+├─ run.py, config.py, llm.py          LiveMath용 WikiSkill 실행 (Gemini)
+├─ engine/, harness/                  WikiSkill 루프 (Inference / Wiki Maintainer / Skill Proposer / Gating)
+├─ prepare_livemath.py                LiveMath 데이터 변환 (보기 섞기)
+├─ control_catchall.py                catch-all 대조 실험 (오답 보기를 catch-all 문장으로 교체)
+├─ make_cf_val.py                     반례 val 생성 (catch-all이 오답인 val 14문제)
+├─ compare_gating.py                  gating 방식 비교 분석
+├─ cellskill/                         세포 생존 판별용 WikiSkill (로컬 Qwen / Gemini)
+│   ├─ run_cell.py                    VLM 단독(noskill) / WikiSkill 실행
+│   ├─ harness/loop.py                gating (원래 / CELL_GATING=veto 세포용 거부권)
+│   ├─ make_hacat_cv.py               3-fold 교차검증 + B2→live10 분할
+│   ├─ baselines.py                   밝기·질감 수치 + 로지스틱 회귀 기준선
+│   └─ run_cv.bat                     교차검증 실험 32회 일괄 실행 (Windows)
+├─ manual/
+│   ├─ segment_cells.py               Cellpose 분할 → 세포 이미지 (crops/context)
+│   ├─ label_cells.py                 키보드 수동 라벨링 도구 (무작위 순서, Cohen's kappa 계산)
+│   ├─ images/                        원본 10× 명시야 TIFF (B2, live10)
+│   └─ cells/                         분할 결과, 세포 이미지, 라벨 (labels_song.csv)
+├─ data/hacat_cv/                     교차검증 분할 (fold0~2, b2_to_live10)
+├─ demo/app.py                        웹 데모 (Gradio)
+├─ results/hacat/                     세포 실험 결과 (results.json, 채택된 SKILL.md, 스킬 이력)
+├─ runs/                              LiveMath 실험 결과 (스킬, 위키, 결과)
+├─ figures/                           그래프 (G1~G15)와 그리는 코드
+└─ docs/                              발표 자료, 발표 대본
 ```
 
-실행 결과(`runs/<data>_<method>_<model>_s<seed>/`):
-`raw/`(풀이 기록) · `wiki/`(index, log, skill-impact, patterns) · `skills/`(채택된 스킬) · `candidates/` · `results.json`
-대조 실험 결과: `runs/control_catchall/` (`results.json`, 설정별 `raw/`)
+---
 
 ## 실행 방법
 
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
+### 1. LiveMath 재현과 반례 gating (Gemini API)
+
+```bash
 pip install -r requirements.txt
-$env:GEMINI_API_KEY="..."          # 키는 절대 커밋하지 말 것
-
-python prepare_livemath.py          # 데이터 생성
-
-$env:PYTHONUTF8="1"
-$env:WIKISKILL_CONCURRENCY="1"     # 무료 티어
-$env:WIKISKILL_RPM="10"
-$env:WIKISKILL_MOCK="0"
-python run.py --method noskill   --seed 0
-python run.py --method wikiskill --seed 0     # seed 1, 2도 같은 방식
-python control_catchall.py                     # 대조 실험
-
-python -m harness.stats runs\livemath_noskill_gemini-3.5-flash-lite_s0 runs\livemath_wikiskill_gemini-3.5-flash-lite_s0 runs\livemath_wikiskill_gemini-3.5-flash-lite_s1 runs\livemath_wikiskill_gemini-3.5-flash-lite_s2
+export GEMINI_API_KEY=...                       # Windows: set GEMINI_API_KEY=...
+python prepare_livemath.py                      # data/livemath 생성
+python run.py --method noskill --seed 0
+python run.py --method wikiskill --seed 0                     # 원래 gating
+python make_cf_val.py                                         # 반례 val 생성
+python run.py --method wikiskill --gating cf   --seed 0       # 반례 점수 gating
+python run.py --method wikiskill --gating veto --seed 0       # 거부권 gating
+python control_catchall.py                                    # catch-all 대조 실험
 ```
 
-- API 호출 없이 흐름만 확인: `$env:WIKISKILL_MOCK="1"; python run.py --method wikiskill --data data/sample --iters 2 --seed 99`
-- 하루 한도(약 500회)로 멈추면 같은 명령을 다시 실행하면 됨 (응답 캐시에서 이어짐). 한도는 한국 시간 오후 4시경 초기화.
-- 같은 터미널이 아니면 환경 변수를 다시 설정해야 함
+### 2. 세포 데이터 구축
 
-## 논문 구현과 다른 점
+```bash
+python manual/segment_cells.py --src manual/images --out manual/cells --diameter 60
+python manual/label_cells.py --cells manual/cells --name song          # 1=생존, 0=사멸, x=애매
+python manual/label_cells.py --cells manual/cells --agree song friend   # 두 라벨러 일치도 (kappa)
+python cellskill/make_hacat_cv.py --cells manual/cells --labels manual/cells/labels_song.csv --out data/hacat_cv
+```
 
-- Skill Proposer의 도구 호출을 function calling 대신 **매 턴 JSON 응답** 방식으로 구현
-- Maintainer가 JSON 파싱에 실패하거나 패턴을 하나도 만들지 않으면 최대 2회 다시 요청 (작은 모델 대응)
-- 모델: Gemini-3.5-Flash → Gemini-3.5-Flash-Lite
+### 3. 세포 실험 (로컬 Qwen3.5-4B, 비용 0)
 
-## 다음 계획
+```bash
+# llama.cpp 서버 (GPU 8GB에서 확인)
+llama-server -hf SoAIHQ/Qwen3.5-4B-GGUF:Q4_K_M --port 9931 -c 32768 -np 1 -ngl 99
 
-1. **반례·노이즈에 강한 gating** 구현 → 원래 gating과 비교 (공정 세트 정확도, 가짜 catch-all 선택률)
-2. **세포 생존 판별 데이터** (10월 말 촬영)
-   - HaCaT 2D 배양, IXplore 20×, 명시야 + Calcein-AM(생존) + PI(사멸) 동시 촬영
-   - 조건: 대조군 / 사이토카인 저·고농도 / 양성 대조군, 시야 20~30장, 시야 단위 분할
-   - Cellpose 분할 → 마스크 안 형광 세기로 세포별 정답 자동 라벨링
-3. **VLM + WikiSkill 세포 생존 판별**
-   - 비교: VLM 단독 / VLM + WikiSkill(원래 gating) / VLM + WikiSkill(반례 gating) / CNN(적은·많은 데이터)
-   - 세포 과제의 지름길 위험(둥근 분열 세포, 초점 어긋남, 웰 배경)을 반례 val로 방지
-4. 로컬 GPU 서버(Qwen 계열 VLM, Cellpose, CNN)로 API 한도 문제 완화
+# 다른 창에서
+set WIKISKILL_BACKEND=local
+set CELL_CONTRAST=1
+set CELL_FEWSHOT=1
+python cellskill/run_cell.py --data data/hacat_cv/fold0 --method noskill   --seed 0 --out runs/hacat_cv
+python cellskill/run_cell.py --data data/hacat_cv/fold0 --method wikiskill --seed 0 --out runs/hacat_cv
+set CELL_GATING=veto
+python cellskill/run_cell.py --data data/hacat_cv/fold0 --method wikiskill --seed 0 --out runs/hacat_cv
+# 전체 32회: cellskill\run_cv.bat
+```
+
+### 4. 데모
+
+```bash
+pip install gradio cellpose tifffile
+set WIKISKILL_BACKEND=local          # llama-server가 켜져 있어야 함
+python demo/app.py                   # → http://127.0.0.1:7860
+```
+
+명시야 사진을 올리면 Cellpose로 세포를 분할하고, 세포마다 Qwen3.5-4B(+선택한 SKILL.md)가 생존/사멸과 판단 근거를 내고,
+생존율과 함께 사진 위에 표시합니다. 원격 GPU PC에서 실행할 때는 `ssh -L 7860:127.0.0.1:7860 user@<GPU PC>`로 연결해 노트북 브라우저에서 엽니다.
+
+![](docs/demo_screenshot.png)
+
+---
+
+## 한계
+
+- 정답 라벨은 염색 기반이 아니라 연구자 1인이 명시야 사진을 보고 판정한 라벨임 (형광 시약 없음, 트리판블루는 흑백 카메라로 구분 불가)
+- 사진 2장(B2, live10)뿐이라 교차검증은 세포 단위 분할. 사진 단위 일반화는 실패 (B2→live10)
+- Qwen3.5-4B Q4 양자화, 출력 2,048토큰 제한으로 Wiki Maintainer JSON이 자주 잘리고 일부 반복을 건너뜀
+- LiveMath는 비용 문제로 논문보다 작은 Gemini-3.5-Flash-Lite 사용
+
+## 향후 계획
+
+- 여러 웰 추가 촬영으로 세포 약 800개, 사진 단위 분할
+- 2인 라벨링 후 Cohen's kappa, 일부는 염색으로 교차 확인
+- val 확대와 세포용 반례 val 고도화, 더 큰 VLM 비교, 밝기·질감 수치를 VLM 입력에 함께 제공
+
+이전 README(LiveMath 단계 상세 기록)는 [docs/README_livemath_old.md](docs/README_livemath_old.md)에 있습니다.

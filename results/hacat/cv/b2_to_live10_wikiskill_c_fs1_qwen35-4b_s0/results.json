@@ -1,0 +1,279 @@
+{
+  "method": "wikiskill",
+  "gating": "orig",
+  "seed": 0,
+  "best_val": 0.7601123595505618,
+  "test": {
+    "n": 48,
+    "accuracy": 0.5208333333333334,
+    "balanced_accuracy": 0.45357142857142857,
+    "recall_dead": 0.05,
+    "recall_alive": 0.8571428571428571,
+    "pred_alive_rate": 0.8958333333333334,
+    "format_errors": 0
+  },
+  "input": {
+    "contrast": true,
+    "fewshot": 1,
+    "features": false,
+    "noimage": false
+  },
+  "test_scores": {
+    "live10_MMStack_Pos0_0014": 1.0,
+    "live10_MMStack_Pos0_0043": 1.0,
+    "live10_MMStack_Pos0_0021": 1.0,
+    "live10_MMStack_Pos0_0049": 0.0,
+    "live10_MMStack_Pos0_0026": 0.0,
+    "live10_MMStack_Pos0_0034": 1.0,
+    "live10_MMStack_Pos0_0027": 0.0,
+    "live10_MMStack_Pos0_0041": 1.0,
+    "live10_MMStack_Pos0_0036": 0.0,
+    "live10_MMStack_Pos0_0046": 1.0,
+    "live10_MMStack_Pos0_0025": 0.0,
+    "live10_MMStack_Pos0_0031": 0.0,
+    "live10_MMStack_Pos0_0022": 1.0,
+    "live10_MMStack_Pos0_0050": 1.0,
+    "live10_MMStack_Pos0_0003": 1.0,
+    "live10_MMStack_Pos0_0018": 0.0,
+    "live10_MMStack_Pos0_0051": 0.0,
+    "live10_MMStack_Pos0_0009": 0.0,
+    "live10_MMStack_Pos0_0028": 1.0,
+    "live10_MMStack_Pos0_0016": 0.0,
+    "live10_MMStack_Pos0_0032": 0.0,
+    "live10_MMStack_Pos0_0017": 0.0,
+    "live10_MMStack_Pos0_0008": 0.0,
+    "live10_MMStack_Pos0_0012": 0.0,
+    "live10_MMStack_Pos0_0044": 0.0,
+    "live10_MMStack_Pos0_0054": 0.0,
+    "live10_MMStack_Pos0_0045": 0.0,
+    "live10_MMStack_Pos0_0039": 1.0,
+    "live10_MMStack_Pos0_0033": 0.0,
+    "live10_MMStack_Pos0_0002": 1.0,
+    "live10_MMStack_Pos0_0015": 0.0,
+    "live10_MMStack_Pos0_0005": 1.0,
+    "live10_MMStack_Pos0_0011": 1.0,
+    "live10_MMStack_Pos0_0013": 0.0,
+    "live10_MMStack_Pos0_0019": 1.0,
+    "live10_MMStack_Pos0_0029": 1.0,
+    "live10_MMStack_Pos0_0023": 1.0,
+    "live10_MMStack_Pos0_0048": 1.0,
+    "live10_MMStack_Pos0_0020": 1.0,
+    "live10_MMStack_Pos0_0040": 1.0,
+    "live10_MMStack_Pos0_0042": 0.0,
+    "live10_MMStack_Pos0_0001": 1.0,
+    "live10_MMStack_Pos0_0047": 0.0,
+    "live10_MMStack_Pos0_0053": 1.0,
+    "live10_MMStack_Pos0_0007": 1.0,
+    "live10_MMStack_Pos0_0035": 1.0,
+    "live10_MMStack_Pos0_0024": 1.0,
+    "live10_MMStack_Pos0_0010": 0.0
+  },
+  "test_predictions": {
+    "live10_MMStack_Pos0_0014": "1",
+    "live10_MMStack_Pos0_0043": "1",
+    "live10_MMStack_Pos0_0021": "1",
+    "live10_MMStack_Pos0_0049": "1",
+    "live10_MMStack_Pos0_0026": "1",
+    "live10_MMStack_Pos0_0034": "1",
+    "live10_MMStack_Pos0_0027": "1",
+    "live10_MMStack_Pos0_0041": "1",
+    "live10_MMStack_Pos0_0036": "1",
+    "live10_MMStack_Pos0_0046": "1",
+    "live10_MMStack_Pos0_0025": "1",
+    "live10_MMStack_Pos0_0031": "1",
+    "live10_MMStack_Pos0_0022": "1",
+    "live10_MMStack_Pos0_0050": "1",
+    "live10_MMStack_Pos0_0003": "1",
+    "live10_MMStack_Pos0_0018": "0",
+    "live10_MMStack_Pos0_0051": "0",
+    "live10_MMStack_Pos0_0009": "1",
+    "live10_MMStack_Pos0_0028": "1",
+    "live10_MMStack_Pos0_0016": "1",
+    "live10_MMStack_Pos0_0032": "1",
+    "live10_MMStack_Pos0_0017": "1",
+    "live10_MMStack_Pos0_0008": "1",
+    "live10_MMStack_Pos0_0012": "1",
+    "live10_MMStack_Pos0_0044": "1",
+    "live10_MMStack_Pos0_0054": "0",
+    "live10_MMStack_Pos0_0045": "1",
+    "live10_MMStack_Pos0_0039": "1",
+    "live10_MMStack_Pos0_0033": "1",
+    "live10_MMStack_Pos0_0002": "1",
+    "live10_MMStack_Pos0_0015": "1",
+    "live10_MMStack_Pos0_0005": "1",
+    "live10_MMStack_Pos0_0011": "0",
+    "live10_MMStack_Pos0_0013": "0",
+    "live10_MMStack_Pos0_0019": "1",
+    "live10_MMStack_Pos0_0029": "1",
+    "live10_MMStack_Pos0_0023": "1",
+    "live10_MMStack_Pos0_0048": "1",
+    "live10_MMStack_Pos0_0020": "1",
+    "live10_MMStack_Pos0_0040": "1",
+    "live10_MMStack_Pos0_0042": "1",
+    "live10_MMStack_Pos0_0001": "1",
+    "live10_MMStack_Pos0_0047": "1",
+    "live10_MMStack_Pos0_0053": "1",
+    "live10_MMStack_Pos0_0007": "1",
+    "live10_MMStack_Pos0_0035": "1",
+    "live10_MMStack_Pos0_0024": "1",
+    "live10_MMStack_Pos0_0010": "1"
+  },
+  "history": [
+    {
+      "iter": "baseline",
+      "val": 0.6401685393258427,
+      "decision": "init",
+      "val_metrics": {
+        "n": 109,
+        "accuracy": 0.6972477064220184,
+        "balanced_accuracy": 0.6401685393258427,
+        "recall_dead": 0.55,
+        "recall_alive": 0.7303370786516854,
+        "pred_alive_rate": 0.6788990825688074,
+        "format_errors": 0
+      }
+    },
+    {
+      "iter": 0,
+      "train": 0.6705513784461152,
+      "val": 0.6382022471910113,
+      "val_metrics": {
+        "n": 109,
+        "accuracy": 0.7889908256880734,
+        "balanced_accuracy": 0.6382022471910113,
+        "recall_dead": 0.4,
+        "recall_alive": 0.8764044943820225,
+        "pred_alive_rate": 0.8256880733944955,
+        "format_errors": 0,
+        "dead_missed": 12
+      },
+      "decision": "REJECTED",
+      "proposal": {
+        "action": "create",
+        "name": "cell_viability_classification"
+      }
+    },
+    {
+      "iter": 1,
+      "train": 0.6705513784461152,
+      "val": 0.7019662921348315,
+      "val_metrics": {
+        "n": 109,
+        "accuracy": 0.7981651376146789,
+        "balanced_accuracy": 0.7019662921348315,
+        "recall_dead": 0.55,
+        "recall_alive": 0.8539325842696629,
+        "pred_alive_rate": 0.7798165137614679,
+        "format_errors": 0,
+        "dead_missed": 9
+      },
+      "decision": "ACCEPTED",
+      "proposal": {
+        "action": "create",
+        "name": "cell_viability_classification"
+      }
+    },
+    {
+      "iter": 2,
+      "train": 0.7731829573934836,
+      "val": 0.7407303370786518,
+      "val_metrics": {
+        "n": 109,
+        "accuracy": 0.7981651376146789,
+        "balanced_accuracy": 0.7407303370786518,
+        "recall_dead": 0.65,
+        "recall_alive": 0.8314606741573034,
+        "pred_alive_rate": 0.7431192660550459,
+        "format_errors": 0,
+        "dead_missed": 7
+      },
+      "decision": "ACCEPTED",
+      "proposal": {
+        "action": "patch",
+        "name": "cell_viability_classification"
+      }
+    },
+    {
+      "iter": 3,
+      "train": 0.7360902255639097,
+      "val": null,
+      "val_metrics": null,
+      "decision": "no_change",
+      "proposal": {
+        "action": "no_action",
+        "name": null
+      }
+    },
+    {
+      "iter": 4,
+      "train": 0.7360902255639097,
+      "val": null,
+      "val_metrics": null,
+      "decision": "no_change",
+      "proposal": {
+        "action": "no_action",
+        "name": null
+      }
+    },
+    {
+      "iter": 5,
+      "train": 0.7360902255639097,
+      "val": null,
+      "val_metrics": null,
+      "decision": "no_change",
+      "proposal": {
+        "action": "no_action",
+        "name": null
+      }
+    },
+    {
+      "iter": 6,
+      "train": 0.7360902255639097,
+      "val": 0.7601123595505618,
+      "val_metrics": {
+        "n": 109,
+        "accuracy": 0.7981651376146789,
+        "balanced_accuracy": 0.7601123595505618,
+        "recall_dead": 0.7,
+        "recall_alive": 0.8202247191011236,
+        "pred_alive_rate": 0.7247706422018348,
+        "format_errors": 0,
+        "dead_missed": 6
+      },
+      "decision": "ACCEPTED",
+      "proposal": {
+        "action": "patch",
+        "name": "cell_viability_classification"
+      }
+    },
+    {
+      "iter": 7,
+      "train": 0.7339598997493735,
+      "val": 0.723876404494382,
+      "val_metrics": {
+        "n": 109,
+        "accuracy": 0.7706422018348624,
+        "balanced_accuracy": 0.723876404494382,
+        "recall_dead": 0.65,
+        "recall_alive": 0.797752808988764,
+        "pred_alive_rate": 0.7155963302752294,
+        "format_errors": 0,
+        "dead_missed": 7
+      },
+      "decision": "REJECTED",
+      "proposal": {
+        "action": "patch",
+        "name": "cell_viability_classification"
+      }
+    }
+  ],
+  "usage": {
+    "calls": 2129,
+    "input_tokens": 2566893,
+    "output_tokens": 334486,
+    "cache_hits": 0
+  },
+  "final_skills": [
+    "cell_viability_classification"
+  ]
+}

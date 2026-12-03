@@ -1,24 +1,27 @@
-# 가?�환�?/ 캐시
+# 가상환경 / 캐시
 .venv/
 __pycache__/
 *.pyc
 
-# 비�? ?�보 (API ??
+# 비밀 정보 (API 키)
 .env
 *.key
 
-# ?�험 결과 �??�량???�고 ?�시 만들 ???�는 �?
+# 실험 실행 중 생기는 대용량 중간 파일 (다시 만들 수 있음)
 runs/**/cache/
+runs/**/raw/
 runs/sample_*/
+runs/hacat_cv/
 maintainer_errors.log
 
-# OS / ?�디??
-.DS_Store
-Thumbs.db
-.vscode/
-
-# ?�패/중단??모델 ?�도 (무료 ?�어 ?�도, 모델 종료)
+# 실패·중단된 모델 시도
 runs/*gemini-2.5-flash*/
 runs/*gemini-3.8-flash*/
 
-# ���̰� ������ ���� �߰� ���� (�뷮 ŭ, �̰��� ������)
+# 노트북에만 있는 예전 작업 폴더
+manual_old_laptop/
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+.vscode/
