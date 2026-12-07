@@ -1,8 +1,0 @@
-{
-  "task_id": "test_043",
-  "question": "Let $G_2$ be the compact exceptional Lie group, and let $BG_2$ denote its classifying space. For integers $k$ and $k'$, let $\\mathcal{G}_k$ denote the gauge group (the topological group of bundle automorphisms over $S^4$) of the principal $G_2$-bundle over $S^4$ classified by $k\\in \\pi_4(BG_2)\\cong \\mathbb{Z}$. Writing $(a,b)$ for the greatest common divisor and $\\simeq_{(p)}$ for $p$-local homotopy equivalence, what is the strongest statement that can be proved about the homotopy types of $\\mathcal{G}_k$ and $\\mathcal{G}_{k'}$?\n\n(A) If $\\mathcal{G}_k\\simeq \\mathcal{G}_{k'}$, then $(k,84)=(k',84)$, and if $(k,84)=(k',84)$, then $\\mathcal{G}_k\\simeq_{(p)}\\mathcal{G}_{k'}$ for every prime $p$.\n(B) If $\\mathcal{G}_k\\simeq \\mathcal{G}_{k'}$, then $(k,84)=(k',84)$, and if $(k,84)=(k',84)$, then $\\mathcal{G}_k\\simeq \\mathcal{G}_{k'}$.\n(C) A necessary condition for $\\mathcal{G}_k$ and $\\mathcal{G}_{k'}$ to be homotopy equivalent is that $(k,84)=(k',84)$.\n(D) If $\\mathcal{G}_k\\simeq \\mathcal{G}_{k'}$, then $(k,84)=(k',84)$, and if $(k,42)=(k',42)$, then $\\mathcal{G}_k\\simeq_{(p)}\\mathcal{G}_{k'}$ for every prime $p$.\n(E) If $\\mathcal{G}_k\\simeq \\mathcal{G}_{k'}$, then $(k,84)=(k',84)$, and moreover $\\mathcal{G}_k\\simeq_{(2)}\\mathcal{G}_{k'}$ whenever $(k,2)=(k',2)$, $\\mathcal{G}_k\\simeq_{(3)}\\mathcal{G}_{k'}$ whenever $(k,3)=(k',3)$, and $\\mathcal{G}_k\\simeq_{(7)}\\mathcal{G}_{k'}$ whenever $(k,7)=(k',7)$.",
-  "response": "생각 중...\n<answer>C</answer>",
-  "prediction": "C",
-  "answer": "A",
-  "score": 0.0
-}

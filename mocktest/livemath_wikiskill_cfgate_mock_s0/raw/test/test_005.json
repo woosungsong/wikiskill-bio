@@ -1,8 +1,0 @@
-{
-  "task_id": "test_005",
-  "question": "Let \\(M=S^2(q_1/p_1,q_2/p_2,q_3/p_3)\\) be a Seifert manifold with \\(e(M)\\neq 0\\). Let\n\\[X(M)=\\operatorname{Hom}(\\pi_1(M),\\mathrm{SL}_2(\\mathbb C))//\\mathrm{SL}_2(\\mathbb C)\\]\ndenote the \\(\\mathrm{SL}_2(\\mathbb C)\\)-character variety of \\(M\\). For \\(i=1,2,3\\), define \\(p_i^+=\\lceil p_i/2\\rceil-1\\) and \\(p_i^-=\\lfloor p_i/2\\rfloor\\), and let \\(x_M\\) denote the number of exceptional abelian characters. Writing \\(|A|\\) for the cardinality of a finite set or group \\(A\\), what is the strongest statement that can be proved about \\(X(M)\\)?\n\n(A) One of the remaining options is correct, but a stronger result can be proven.\n(B) \\[|X(M)|=p_1^+p_2^-p_3^-+p_1^-p_2^+p_3^-+\\frac{1}{2}\\bigl(|H_1(M,\\mathbb Z)|+|H_1(M,\\mathbb Z/2\\mathbb Z)|\\bigr)-x_M.\\]\n(C) \\[|X(M)|=p_1^+p_2^+p_3^-+p_1^-p_2^-p_3^-+\\frac{1}{2}\\bigl(|H_1(M,\\mathbb Z)|+|H_1(M,\\mathbb Z/2\\mathbb Z)|\\bigr)-x_M,\\]\\text{ and }[\\rho]\\in X(M)\\text{ is reduced if and only if }[\\rho]\\text{ is not an exceptional abelian character.}\n(D) \\[|X(M)|\\le p_1^+p_2^+p_3^-+p_1^-p_2^-p_3^-+\\frac{1}{2}\\bigl(|H_1(M,\\mathbb Z)|+|H_1(M,\\mathbb Z/2\\mathbb Z)|\\bigr).\\]\n(E) \\[|X(M)|=p_1^+p_2^+p_3^-+p_1^-p_2^-p_3^-+\\frac{1}{2}\\bigl(|H_1(M,\\mathbb Z)|+|H_1(M,\\mathbb Z/2\\mathbb Z)|\\bigr)-2x_M.\\]",
-  "response": "생각 중...\n<answer>B</answer>",
-  "prediction": "B",
-  "answer": "A",
-  "score": 0.0
-}

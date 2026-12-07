@@ -1,8 +1,0 @@
-{
-  "task_id": "test_055",
-  "question": "Let \\(\\lambda\\) be a Young diagram, meaning a left-justified array of boxes with weakly decreasing row lengths, and suppose the set of its row lengths has exactly three distinct values. Call \\(\\lambda\\) wide if for every subdiagram \\(\\mu\\) obtained by deleting some rows, the partition of row lengths of \\(\\mu\\) dominates its conjugate partition \\(\\mu^t\\) (the partition whose parts are the column lengths of \\(\\mu\\)); equivalently, for each \\(k\\), the total number of boxes in the first \\(k\\) rows of \\(\\mu\\) is at least the total number of boxes in the first \\(k\\) columns of \\(\\mu\\). Call \\(\\lambda\\) Latin if its boxes can be filled with positive integers so that each row of length \\(r\\) contains each of \\(1,2,\\dots,r\\) exactly once, and no column contains a repeated entry. What is the strongest statement that can be proved about every such \\(\\lambda\\)?\n\n(A) Every wide Young diagram with exactly three distinct row lengths admits a filling of its boxes with positive integers such that no column contains a repeated entry.\n(B) One of the remaining options is correct, but a stronger result can be proven.\n(C) Every wide Young diagram with at most three distinct row lengths admits a unique Latin filling.\n(D) Every Young diagram with exactly three distinct row lengths that dominates its conjugate partition is Latin.\n(E) Every wide Young diagram with exactly three distinct row lengths admits an allocation, and hence is Latin.",
-  "response": "생각 중...\n<answer>A</answer>",
-  "prediction": "A",
-  "answer": "B",
-  "score": 0.0
-}

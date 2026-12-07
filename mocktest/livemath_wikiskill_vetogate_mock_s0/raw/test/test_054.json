@@ -1,8 +1,0 @@
-{
-  "task_id": "test_054",
-  "question": "Let $N\\ge 3$, let $g:\\mathbb{R}\\to\\mathbb{R}$ satisfy hypotheses (G1)–(G5), and consider any solution $u\\in X^1(\\mathbb{R}^N)$ of\n\\[\n-\\Delta u-\\frac{(N-2)^2}{4|x|^2}u=g(u)\\quad\\text{in }\\mathbb{R}^N\\setminus\\{0\\}.\n\\]\nIf, in addition, $g$ is Hölder continuous, what is the strongest statement that can be proved about the regularity of every such solution?\n\n(A) Every solution $u\\in X^1(\\mathbb{R}^N)$ of the equation belongs to $C^{1,\\alpha}_{\\mathrm{loc}}(\\mathbb{R}^N\\setminus\\{0\\})$ for some $\\alpha\\in(0,1)$. \n(B) There exists a solution $u\\in X^1(\\mathbb{R}^N)$ of the equation that belongs to $C^2(\\mathbb{R}^N\\setminus\\{0\\})$. \n(C) One of the remaining options is correct, but a stronger result can be proven.\n(D) Every solution $u\\in X^1(\\mathbb{R}^N)$ of the equation belongs to $C^2(\\mathbb{R}^N)$. \n(E) Every solution $u\\in X^1(\\mathbb{R}^N)$ of the equation belongs to $C^{2,\\alpha}_{\\mathrm{loc}}(\\mathbb{R}^N\\setminus\\{0\\})$ for some $\\alpha\\in(0,1)$. ",
-  "response": "생각 중...\n<answer>A</answer>",
-  "prediction": "A",
-  "answer": "C",
-  "score": 0.0
-}

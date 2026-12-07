@@ -1,8 +1,0 @@
-{
-  "task_id": "test_107",
-  "question": "Let \\(M\\) be a closed orientable \\(n\\)-manifold with an open book decomposition \\(\\mathrm{OB}(P^{n-1},\\rho)\\), where \\(P\\) is the page, \\(\\rho\\) is the monodromy, and the binding is \\(\\partial P\\). Let \\(B^{n-2}\\) be a connected component of this binding, and suppose \\(B\\) itself has an open book decomposition \\(\\mathrm{OB}(V_B,\\phi_B)\\). For each integer \\(k\\), write \\(\\mathrm{OB}(V_B,\\phi_B^k)\\) for the open book on \\(B\\) with page \\(V_B\\) and monodromy the \\(k\\)-th iterate of \\(\\phi_B\\). Here, saying that one open book spun embeds in another means there is an embedding taking page to page and compatible with the monodromies up to isotopy. What is the strongest statement that can be proved about the spun embeddability of \\(\\mathrm{OB}(V_B,\\phi_B^k)\\) into \\(\\mathrm{OB}(P^{n-1},\\rho)\\) for every such \\(M\\), \\(B\\), and integer \\(k\\)?\n\n(A) One of the remaining options is correct, but a stronger result can be proven.\n(B) For every integer \\(k \\ge 0\\), the open book \\(\\mathrm{OB}(V_B,\\phi_B^k)\\) spun embeds in \\(\\mathrm{OB}(P^{n-1},\\rho)\\).\n(C) For every integer \\(k \\in \\mathbb{Z}\\), there exists an open book decomposition \\(\\mathrm{OB}(V_B,\\psi_k)\\) of \\(B\\), with \\(\\psi_k\\) isotopic to \\(\\phi_B^k\\), that spun embeds in \\(\\mathrm{OB}(P^{n-1},\\rho)\\).\n(D) For every integer \\(k \\in \\mathbb{Z}\\), the open book \\(\\mathrm{OB}(V_B,\\phi_B^k)\\) smoothly embeds in \\(\\mathrm{OB}(P^{n-1},\\rho)\\).\n(E) The open book \\(\\mathrm{OB}(V_B,\\phi_B)\\) spun embeds in \\(\\mathrm{OB}(P^{n-1},\\rho)\\).",
-  "response": "생각 중...\n<answer>A</answer>",
-  "prediction": "A",
-  "answer": "A",
-  "score": 1.0
-}

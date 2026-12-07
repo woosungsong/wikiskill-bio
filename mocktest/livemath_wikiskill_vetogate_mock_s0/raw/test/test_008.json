@@ -1,8 +1,0 @@
-{
-  "task_id": "test_008",
-  "question": "For integers \\(n\\ge 1\\) and \\(0\\le m<n\\), write \\(H(n,m)^{\\mathrm{ab}}\\) for the abelianization of the group \\(H(n,m)\\). Which of the following statements is equivalent to \\(H(n,m)^{\\mathrm{ab}}\\cong \\mathbb{Z}^2\\)?\n\n(A) \\(n\\equiv 0\\pmod 6\\) and \\(m\\equiv 2\\pm \\frac n3\\pmod n\\).\n(B) \\(n\\equiv 0\\pmod 6\\) and \\(m\\equiv 2\\pmod{n/3}\\).\n(C) \\(n\\equiv 0\\pmod 6\\) and \\(m\\equiv 2+\\frac n2\\pmod n\\).\n(D) \\(n\\equiv 0\\pmod 6\\) and \\(m\\equiv 2\\pmod n\\).\n(E) \\(n\\equiv 0\\pmod 6\\) and \\(m=2\\).",
-  "response": "생각 중...\n<answer>B</answer>",
-  "prediction": "B",
-  "answer": "D",
-  "score": 0.0
-}

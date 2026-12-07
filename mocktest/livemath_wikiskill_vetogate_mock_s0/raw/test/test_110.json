@@ -1,8 +1,0 @@
-{
-  "task_id": "test_110",
-  "question": "Let $X$ be a simplicial complex that is a local spectral expander, and suppose every link of $X$ is a $\\beta$-coboundary expander. Fix a group $\\Gamma$ and a locally minimal $k$-cochain $f\\colon X(k)\\to \\Gamma$ (that is, a function on the set $X(k)$ of $k$-faces that is minimal on every link), where $\\delta f$ denotes the coboundary of $f$ and $\\|\\cdot\\|$ is the cochain norm. Assume that\n$$\\|f\\|\\lesssim \\frac{\\beta^k}{(k+2)!}.$$ \nWhat is the strongest statement that can be proved about the coboundary norm $\\|\\delta f\\|$ under these hypotheses?\n\n(A) It is nonzero whenever $f\\neq 0$, i.e.\n$$\\|\\delta f\\|>0.$$\n(B) There exists a constant\n$$c=\\frac{\\beta^k}{k!(k+1)^4}$$\nsuch that for every locally minimal $k$-cochain $f\\colon X(k)\\to \\Gamma$,\n$$\\|\\delta f\\|\\ge c\\,\\|f\\|,$$\nwithout needing the assumption\n$$\\|f\\|\\lesssim \\frac{\\beta^k}{(k+2)!}.$$\n(C) It satisfies the linear lower bound\n$$\\|\\delta f\\|\\ge c\\,\\|f\\|,$$\nwith\n$$c=\\frac{\\beta^{k+1}}{k!(k+1)^4},$$\nthat is,\n$$\\|\\delta f\\|\\ge \\frac{\\beta^{k+1}}{k!(k+1)^4}\\,\\|f\\|.$$\n(D) One of the remaining options is correct, but a stronger result can be proven.\n(E) It satisfies the linear lower bound\n$$\\|\\delta f\\|\\ge c\\,\\|f\\|,$$\nwith\n$$c=\\frac{\\beta^k}{k!(k+2)^4},$$\nthat is,\n$$\\|\\delta f\\|\\ge \\frac{\\beta^k}{k!(k+2)^4}\\,\\|f\\|.$$",
-  "response": "생각 중...\n<answer>C</answer>",
-  "prediction": "C",
-  "answer": "D",
-  "score": 0.0
-}

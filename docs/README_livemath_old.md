@@ -30,7 +30,7 @@
 
 - 모델: `gemini-3.5-flash-lite` (무료 티어 제약. 논문은 Gemini-3.5-Flash 사용)
   - `gemini-3.8-flash`는 무료 티어 하루 요청 한도가 매우 낮아 사용 불가
-- 데이터: LiveMathematicianBench **아카이브 세트(2025-11 ~ 2026-02, 177문제)** → train 35 / val 18 / test 124
+- 데이터: LiveMathematicianBench **아카이브 세트(2025-11 \~ 2026-02, 177문제)** → train 35 / val 18 / test 124
   - 아카이브 문제 수가 논문 분할 합계(177)와 정확히 일치
   - 원본은 정답이 모두 (A)라서 보기를 섞고 라벨을 다시 붙임 (seed 0)
 - 반복 8회, Maintainer 샘플은 실패 5 + 성공 3, trace당 15,000자 제한 (논문 부록 C와 동일)
@@ -95,7 +95,7 @@ catch-all이 없는 test 58문제에서 오답 보기 하나를 catch-all 문장
 
 ### 4. 발견한 한계
 
-- **val 노이즈**: val이 18문제라 1문제 = 5.6%p. 스킬이 없는 같은 조건에서도 baseline val이 seed별로 0.500 / 0.444로 다름 (temperature 0이어도 출력이 완전히 같지 않음). seed 2 Iteration 5~7에서 비슷한 수정안의 val이 0.444 → 0.611 → 0.389로 출렁임
+- **val 노이즈**: val이 18문제라 1문제 = 5.6%p. 스킬이 없는 같은 조건에서도 baseline val이 seed별로 0.500 / 0.444로 다름 (temperature 0이어도 출력이 완전히 같지 않음). seed 2 Iteration 5\~7에서 비슷한 수정안의 val이 0.444 → 0.611 → 0.389로 출렁임
 - **지름길 미검출**: val에 catch-all이 오답인 문제가 없어서, 원래 gating은 지름길 스킬과 진짜 스킬을 구별하지 못함
 
 → 개선안: **반례가 섞인 val + 반복 평가로 gating**
@@ -160,7 +160,7 @@ python -m harness.stats runs\livemath_noskill_gemini-3.5-flash-lite_s0 runs\live
 1. **반례·노이즈에 강한 gating** 구현 → 원래 gating과 비교 (공정 세트 정확도, 가짜 catch-all 선택률)
 2. **세포 생존 판별 데이터** (10월 말 촬영)
    - HaCaT 2D 배양, IXplore 20×, 명시야 + Calcein-AM(생존) + PI(사멸) 동시 촬영
-   - 조건: 대조군 / 사이토카인 저·고농도 / 양성 대조군, 시야 20~30장, 시야 단위 분할
+   - 조건: 대조군 / 사이토카인 저·고농도 / 양성 대조군, 시야 20\~30장, 시야 단위 분할
    - Cellpose 분할 → 마스크 안 형광 세기로 세포별 정답 자동 라벨링
 3. **VLM + WikiSkill 세포 생존 판별**
    - 비교: VLM 단독 / VLM + WikiSkill(원래 gating) / VLM + WikiSkill(반례 gating) / CNN(적은·많은 데이터)

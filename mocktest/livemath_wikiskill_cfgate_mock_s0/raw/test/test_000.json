@@ -1,8 +1,0 @@
-{
-  "task_id": "test_000",
-  "question": "Let \\(\\{0,1\\}^n\\) be equipped with the uniform probability measure, and for a set \\(A\\subseteq \\{0,1\\}^n\\) write \\(|A|\\) for its measure under this distribution. For each \\(x\\in \\{0,1\\}^n\\), define \\(h_A(x)\\) to be the number of Hamming neighbors of \\(x\\) that lie outside \\(A\\) if \\(x\\in A\\), and \\(h_A(x)=0\\) if \\(x\\notin A\\). Assume \\(|A|\\le \\tfrac12\\), and let \\(\\mathbf E\\) denote expectation over uniform \\(x\\in\\{0,1\\}^n\\). What is the strongest statement that can be proved about \\(\\mathbf E\\sqrt{h_A}\\)?\n\n(A) \\[\\mathbf E\\sqrt{h_A}\\ge |A|\\sqrt{\\log_2\\!\\Bigl(\\frac{1}{|A|(1-|A|)}\\Bigr)}\\qquad\\text{for all }A\\subseteq\\{0,1\\}^n\\text{ with }|A|\\le \\tfrac12.\\]\n(B) One of the remaining options is correct, but a stronger result can be proven.\n(C) \\[\\mathbf E\\sqrt{h_A}\\ge |A|\\sqrt{\\ln\\!\\bigl(1/|A|\\bigr)}\\qquad\\text{for all }A\\subseteq\\{0,1\\}^n\\text{ with }|A|\\le \\tfrac12.\\]\n(D) \\[\\mathbf E\\sqrt{h_A}\\ge |A|\\sqrt{\\log_2\\!\\bigl(1/|A|\\bigr)}\\qquad\\text{for all }A\\subseteq\\{0,1\\}^n.\\]\n(E) \\[\\mathbf E\\sqrt{h_A}\\ge |A|\\sqrt{\\log_2\\!\\bigl(1/|A|\\bigr)+1}\\qquad\\text{for all }A\\subseteq\\{0,1\\}^n\\text{ with }|A|\\le \\tfrac12.\\]",
-  "response": "생각 중...\n<answer>B</answer>",
-  "prediction": "B",
-  "answer": "B",
-  "score": 1.0
-}

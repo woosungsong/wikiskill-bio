@@ -1,8 +1,0 @@
-{
-  "task_id": "test_117",
-  "question": "Let \\(G_m=\\mathrm{GL}(m,\\mathbb C)\\). Define the character varieties \\(\\mathcal M_r(Y):=\\mathrm{Hom}(\\pi_1(Y),G_r)/\\!/G_r\\) and \\(\\mathcal M_{dr}(X-B):=\\mathrm{Hom}(\\pi_1(X-B),G_{dr})/\\!/G_{dr}\\), whose smooth loci carry holomorphic Poisson structures. Let \\(\\mathsf{Frob}:\\mathcal M_r(Y)\\to\\mathcal M_{dr}(X-B)\\) be the natural map induced by sending the holonomy of \\((V,\\nabla)\\) to the holonomy of its direct image \\((f_*V,f_*\\nabla)\\). What is the strongest statement that can be proved about \\(\\mathsf{Frob}\\)?\n\n(A) \\(\\mathsf{Frob}\\) is a Poisson map on the smooth loci, but induction from the finite-index subgroup can identify distinct conjugacy classes, so \\(\\mathsf{Frob}\\) need not be injective.\n(B) \\(\\mathsf{Frob}\\) is a Poisson embedding.\n(C) \\(\\mathsf{Frob}\\) is a Poisson isomorphism from \\(\\mathcal M_r(Y)\\) onto a symplectic leaf of the smooth locus of \\(\\mathcal M_{dr}(X-B)\\).\n(D) \\(\\mathsf{Frob}\\) is an algebraic embedding of character varieties, but its Poisson compatibility holds only after restricting to the loci of irreducible representations.\n(E) \\(\\mathsf{Frob}\\) is an embedding.",
-  "response": "생각 중...\n<answer>B</answer>",
-  "prediction": "B",
-  "answer": "B",
-  "score": 1.0
-}

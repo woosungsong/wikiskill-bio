@@ -1,8 +1,0 @@
-{
-  "task_id": "train_001",
-  "question": "Let $\\mathbb{N}$ denote the positive integers, let $k\\in\\mathbb{N}$, and let $c:\\mathbb{N}\\to\\{\\text{red},\\text{blue}\\}$ be any 2-coloring of $\\mathbb{N}$. What is the strongest statement that can be proved about the existence of $x,y\\in\\mathbb{N}$ whose values under $c$ make the relevant multiplicative and additive configurations monochromatic?\n\n(A) There exists a single $y\\in\\mathbb{N}$, depending only on $k$, such that for every 2-coloring $c:\\mathbb{N}\\to\\{\\mathrm{red},\\mathrm{blue}\\}$ there exists $x\\in\\mathbb{N}$ with $x$, $y$, $xy$, and every number of the form $x+iy$ with $1\\le i\\le k$ all having the same color under $c$.\n(B) There exist $x,y\\in\\mathbb{N}$ such that $x$, $y$, and $xy$ all have the same color under $c$; equivalently, the set $\\{x,y,xy\\}$ is monochromatic.\n(C) The same conclusion in fact holds for every finite coloring of $\\mathbb{N}$, not just for 2-colorings: for any finite coloring of $\\mathbb{N}$ there exist $x,y\\in\\mathbb{N}$ such that $x$, $y$, $xy$, and every number of the form $x+iy$ with $1\\le i\\le k$ all have the same color.\n(D) There exist $x,y\\in\\mathbb{N}$ such that $x$, $y$, $xy$, and every number of the form $x+iy$ with $1\\le i\\le k+1$ all have the same color under $c$; equivalently, the set $\\{x,y,xy,x+iy: i\\le k+1\\}$ is monochromatic.\n(E) There exist $x,y\\in\\mathbb{N}$ such that $x$, $y$, $xy$, and every number of the form $x+iy$ with $1\\le i\\le k$ all have the same color under $c$; equivalently, the set $\\{x,y,xy,x+iy: i\\le k\\}$ is monochromatic.",
-  "response": "생각 중...\n<answer>A</answer>",
-  "prediction": "A",
-  "answer": "E",
-  "score": 0.0
-}

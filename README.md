@@ -16,7 +16,7 @@
 |---|---|
 | WikiSkill 재현 (LiveMath, test 124) | No skill 29.0% → WikiSkill 41.7% (+12.6%p, p < 0.001, 3회 평균) |
 | 향상 원인 분석 | 향상은 항상 정답인 catch-all 보기가 있는 문제에서만 발생. 일부 seed의 스킬은 catch-all을 고르도록 유도 (지름길) |
-| 반례 gating (catch-all이 오답인 반례 val 14문제 추가) | 오답 catch-all 선택 8.3개 → 0~0.7개로 지름길 차단. 대신 test 정확도도 29.6~30.9%로 스킬 없음 수준 |
+| 반례 gating (catch-all이 오답인 반례 val 14문제 추가) | 오답 catch-all 선택 8.3개 → 0\~0.7개로 지름길 차단. 대신 test 정확도도 29.6\~30.9%로 스킬 없음 수준 |
 | 세포 데이터 구축 | HaCaT 10× 명시야 2장 → Cellpose 분할 → 세포 344개 수동 라벨 (사용 322개: 생존 251 / 사멸 71) |
 | 세포 생존 판별 (3-fold 교차검증, test 322개 합산) | VLM 단독 64.2% / WikiSkill 64.0 ± 2.3% / 세포용 거부권 gating 64.1 ± 2.9% (balanced accuracy). **차이 없음** |
 | gating 분석 | val 향상 평균 +7.9%p가 test에서는 −0.3%p → 작은 val로 고른 스킬이 test로 일반화되지 않음 |
@@ -60,7 +60,7 @@
 ├─ results/hacat/                     세포 실험 결과 (results.json, 채택된 SKILL.md, 스킬 이력)
 ├─ runs/                              LiveMath 실험 결과 (스킬, 위키, 결과)
 ├─ figures/                           그래프 (G1~G15)와 그리는 코드
-└─ docs/                              발표 자료, 발표 대본
+└─ docs/                              최종 발표 자료, 데모·저장소 스크린샷
 ```
 
 ---

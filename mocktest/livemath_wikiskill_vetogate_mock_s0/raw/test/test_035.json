@@ -1,8 +1,0 @@
-{
-  "task_id": "test_035",
-  "question": "Let \\(T>1\\) be a fixed transseries, and let \\(\\mathbb{R}\\wspc{T}\\) denote the corresponding field of omega-series in \\(T\\). Let \\(\\mathbb{U}^{>\\mathbb{R}}\\) be the ordered set of inputs \\(x\\) for which the composition \\(f\\circ x\\) is defined. For a given \\(f\\in \\mathbb{R}\\wspc{T}\\), consider the map \\(x\\mapsto f\\circ x\\) on \\(\\mathbb{U}^{>\\mathbb{R}}\\). What is the strongest statement that can be proved about the monotonicity of this map when \\(f'\\) is everywhere positive, everywhere negative, or identically zero?\n\n(A) The sign of \\(f'\\) determines the monotonicity of \\(x\\mapsto f\\circ x\\) only for those \\(f\\) that satisfy an additional weak mean-value estimate; for arbitrary omega-series, the derivative sign alone does not suffice.\n(B) The sign of \\(f'\\) gives the stated monotonicity conclusion for omega-series obtained from \\(T\\) by finitely many applications of \\(\\exp\\) and \\(\\log\\), but for genuinely infinite omega-series one can in general conclude only non-strict monotonicity.\n(C) If \\(f'>0\\), then the map \\(x\\mapsto f\\circ x\\) is increasing; if \\(f'<0\\), then it is decreasing; and if \\(f'=0\\), then it is constant.\n(D) One of the remaining options is correct, but a stronger result can be proven.\n(E) The map \\(x\\mapsto f\\circ x\\) is strictly increasing if \\(f'>0\\), strictly decreasing if \\(f'<0\\), and only locally constant on \\(\\mathbb{U}^{>\\mathbb{R}}\\) if \\(f'=0\\), with no global constancy conclusion in general.",
-  "response": "생각 중...\n<answer>D</answer>",
-  "prediction": "D",
-  "answer": "D",
-  "score": 1.0
-}

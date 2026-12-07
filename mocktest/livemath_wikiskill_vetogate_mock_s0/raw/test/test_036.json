@@ -1,8 +1,0 @@
-{
-  "task_id": "test_036",
-  "question": "Let $X$ be a smooth projective complex variety, let $H$ be an ample divisor on $X$, and let $E$ be a torsion-free $H$-slope-semistable sheaf on $X$. Define the discriminant of $E$ by\n\\[\n\\Delta(E)\\coloneqq \\ch_1(E)^2-2\\ch_0(E)\\ch_2(E).\n\\]\nWhat is the strongest statement that can be proved about $\\Delta(E)\\cdot H^{\\dim(X)-2}$ for every such sheaf $E$?\n\n(A) One of the remaining options is correct, but a stronger result can be proven.\n(B) If \\(\\ch_0(E)=1\\), then \\(\\Delta(E)\\cdot H^{\\dim(X)-2}=0\\).\n(C) If \\(E\\) is \\(H\\)-slope-stable, then \\(\\Delta(E)\\cdot H^{\\dim(X)-2}=0\\) can occur only when \\(\\ch_0(E)=1\\).\n(D) \\(\\Delta(E)\\cdot H^{\\dim(X)-2}>0\\).\n(E) \\(\\Delta(E)\\cdot H^{\\dim(X)-2}\\ge -\\,\\ch_0(E)^2\\).",
-  "response": "생각 중...\n<answer>D</answer>",
-  "prediction": "D",
-  "answer": "A",
-  "score": 0.0
-}

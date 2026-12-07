@@ -1,8 +1,0 @@
-{
-  "task_id": "test_028",
-  "question": "Let $m\\ge 2$ be an integer, and let $A_2,A_3,\\ldots,A_m$ be finitely generated abelian groups. Here $BM$ denotes the classifying space of a monoid $M$, and a finite monoid means a monoid with finitely many elements. What is the strongest statement that can be proved about the existence of a finite monoid $M$ with prescribed homology groups of $BM$ under these assumptions?\n\n(A) There exists a finite monoid $M$ such that $BM$ is simply connected, $H_n(BM)\\cong A_n$ for every $2\\le n\\le m$, and $H_n(BM)=0$ for every $n>m$.\n(B) There exists a finite monoid $M$ such that $BM$ is simply connected and $H_n(BM)\\cong A_n$ for every $2\\le n\\le m$.\n(C) There exists a finite monoid $M$ such that $BM$ is simply connected, $H_n(BM)\\cong A_n$ for every $2\\le n<m$, $H_m(BM)=0$, and $H_n(BM)=0$ for every $n>m$.\n(D) There exists a finite monoid $M$ such that $BM$ is simply connected, $H_n(BM)\\cong A_n$ for every $2\\le n\\le m$, and $H_n(BM)=0$ for every $n\\ge m$.\n(E) For each $n$ with $2\\le n\\le m$, there exists a finite monoid $M_n$ such that $BM_n$ is simply connected, $H_n(BM_n)\\cong A_n$, and $H_k(BM_n)=0$ for every $k>n$.",
-  "response": "생각 중...\n<answer>B</answer>",
-  "prediction": "B",
-  "answer": "A",
-  "score": 0.0
-}
